@@ -1,0 +1,282 @@
+/* Sticky stage + scrolling cards. The section is as tall as its cards; the
+   stage sticks to the viewport while they pass, then scrolls away with them.
+   No background: the paper runs straight through from the section above. */
+.journey {
+  position: relative;
+  color: var(--ink);
+  --scale: 1;
+}
+
+.journey__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.journey__title {
+  --face: var(--orange);
+  --edge: var(--pink);
+  position: absolute;
+  z-index: 2;
+  top: clamp(84px, 13svh, 130px);
+  left: var(--gutter);
+  max-width: 8.5em;
+  font-size: clamp(30px, 4vw, 64px);
+  text-transform: none;
+  line-height: 0.95;
+}
+
+/* ---------- Girls: always on stage ---------- */
+
+.journey__girls {
+  position: absolute;
+  z-index: 1;
+  left: 19%;
+  bottom: 6svh;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2vw;
+  height: 54svh;
+}
+.journey__girl {
+  height: 100%;
+  width: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.18));
+}
+.journey__girl--2 {
+  height: 97%;
+}
+
+/* ---------- Field: the props that change per scene ---------- */
+
+.journey__field {
+  position: absolute;
+  z-index: 1;
+  top: 20svh;
+  bottom: 6svh;
+  left: 42%;
+  right: calc(var(--gutter) + min(380px, 28vw) + 24px);
+}
+
+.j-set {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.j-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  height: calc(var(--h) * var(--scale));
+  margin-top: calc(var(--h) * var(--scale) * -0.5);
+  visibility: hidden;
+}
+.j-float {
+  height: 100%;
+}
+.j-float > img,
+.j-float > svg {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.18));
+}
+.j-float > .sticker {
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.22));
+}
+.j-flag .j-float > img {
+  filter: none;
+}
+
+.j-star {
+  color: var(--pink);
+  font-size: calc(var(--h) * var(--scale));
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--purple);
+}
+.j-star:nth-child(3n) {
+  color: var(--orange);
+}
+.j-float > span {
+  display: block;
+}
+
+/* Gate */
+.j-gate__frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+.j-gate__post {
+  width: 3svh;
+  height: 100%;
+  background: var(--ink);
+  border-top: 2svh solid var(--pink);
+}
+.j-gate__leaves {
+  display: flex;
+  height: 92%;
+  overflow: hidden;
+}
+.gate-half {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.j-closed {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  margin: 0 0 0 -2.6em;
+  padding: 0.2em 0.6em;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  color: var(--pink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 3svh, 36px);
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink);
+  visibility: hidden;
+}
+
+/* ---------- Progress dots ---------- */
+
+.journey__dots {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  bottom: 6svh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.journey__dots li {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background 0.3s, transform 0.3s;
+}
+.journey__dots li.is-done {
+  background: var(--pink-light);
+}
+.journey__dots li.is-active {
+  background: var(--pink);
+  transform: scale(1.35);
+}
+
+/* ---------- Cards scrolling over the stage ---------- */
+
+.journey__steps {
+  position: relative;
+  z-index: 3;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.j-step {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 115svh;
+  padding: 0 var(--gutter);
+}
+.j-step:first-child {
+  min-height: 100svh;
+  align-items: flex-start;
+  padding-top: clamp(84px, 13svh, 130px);
+}
+.j-step:last-child {
+  min-height: 120svh;
+}
+
+.j-card {
+  width: min(380px, 28vw);
+  padding: clamp(18px, 1.8vw, 26px);
+  background: var(--pink-light);
+  border: 3px solid var(--purple);
+  border-radius: 20px;
+  box-shadow: 12px 12px 0 var(--purple);
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.5;
+  pointer-events: auto;
+  transform: rotate(1.5deg);
+}
+.j-step:nth-child(even) .j-card {
+  transform: rotate(-1.5deg);
+}
+.j-card p {
+  margin: 0 0 0.6em;
+}
+.j-card p:last-child {
+  margin-bottom: 0;
+}
+.j-card__kicker {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.j-card__heading {
+  margin: 0 0 0.4em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--purple);
+  text-wrap: balance;
+}
+.j-card__q {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+}
+
+@media (max-width: 820px) {
+  .journey {
+    --scale: 0.55;
+  }
+  .journey__title {
+    font-size: clamp(26px, 7vw, 40px);
+    max-width: none;
+    right: var(--gutter);
+    top: 76px;
+  }
+  .journey__girls {
+    left: 4%;
+    height: 36svh;
+  }
+  .journey__field {
+    top: 44svh;
+    left: 46%;
+    right: 2%;
+  }
+  .journey__dots {
+    display: none;
+  }
+  .j-step {
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 22svh;
+  }
+  .j-step:first-child {
+    padding-top: 22svh;
+  }
+  .j-card {
+    width: 100%;
+    max-width: 440px;
+    font-size: 15px;
+  }
+}

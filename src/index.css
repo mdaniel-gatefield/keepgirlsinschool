@@ -1,111 +1,299 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@font-face {
+  font-family: 'Cordial';
+  src: url('/fonts/cordial-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cordial';
+  src: url('/fonts/cordial-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cordial';
+  src: url('/fonts/cordial-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cordial Inline';
+  src: url('/fonts/cordial-inline-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rock Salt';
+  src: url('/fonts/rocksalt.woff2') format('woff2');
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+:root {
+  /* Brand palette, sampled from the pattern backgrounds and card assets */
+  --pink: #ff4384;
+  --pink-light: #ff93ec;
+  --pink-deep: #e0286a;
+  --orange: #fa9300;
+  --purple: #351947;
+  --maroon: #47110e;
+  --cream: #fff4d8;
+  --ink: #141014;
+  --paper: #fffdf7;
+  --paper-sheet: #eeeeec;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --font-display: 'Cordial', 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+  --font-hand: 'Rock Salt', 'Comic Sans MS', cursive;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --radius: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
 }
 
 body {
   margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.1vw + 10px, 19px);
+  line-height: 1.55;
+  color: var(--paper);
+  background: var(--pink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-#root {
-  width: 1126px;
+img,
+svg {
+  display: block;
   max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding: clamp(72px, 10vw, 140px) var(--gutter);
+  overflow: clip;
+  isolation: isolate;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* Patterns repeat at a fixed tile size, so the motifs stay the same scale
+   whatever the section's height (cover zoomed them on tall sections).
+   The 2000px exports are 2x this tile, so they stay sharp on retina. */
+.pattern-bg {
+  position: absolute;
+  inset: -10% 0;
+  z-index: -1;
+  background-size: 1000px auto;
+  background-repeat: repeat;
+  background-position: center top;
+  will-change: transform;
+}
+/* Crumpled exercise-book paper used for the loader, hero and the tear */
+.paper-bg {
+  background-color: var(--paper-sheet);
+  background-image: url('./assets/img/bg-paper-tile.webp');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+@media (max-width: 900px) {
+  .paper-bg {
+    background-image: url('./assets/img/bg-paper-tile-sm.webp');
+  }
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* One continuous sheet behind every section. The tile is the paper stacked
+   on its own mirror image, so it repeats down the page with no visible join
+   and sections never show where they start or end. Sections stay transparent;
+   only the manifesto paints its own colour over it. */
+main {
+  background-color: var(--paper-sheet);
+  background-image: url('./assets/img/bg-paper-tile.webp');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  main {
+    background-image: url('./assets/img/bg-paper-tile-sm.webp');
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+
+
+/* ---------- Display title: Cordial with the stacked pink drop shadow ---------- */
+
+.display-title {
+  --face: var(--pink);
+  --edge: var(--purple);
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  color: var(--face);
+  -webkit-text-stroke: 0.02em var(--edge);
+  paint-order: stroke fill;
+  text-shadow:
+    0.01em 0.01em 0 var(--edge),
+    0.02em 0.02em 0 var(--edge),
+    0.03em 0.03em 0 var(--edge),
+    0.04em 0.04em 0 var(--edge),
+    0.05em 0.05em 0 var(--edge),
+    0.06em 0.06em 0 var(--edge),
+    0.07em 0.065em 0 var(--edge);
+  font-size: clamp(44px, 8vw, 132px);
+  text-wrap: balance;
+}
+/* On pink backgrounds the edge needs to read against the page */
+.display-title--on-pink {
+  --face: var(--pink-light);
+  --edge: var(--purple);
+}
+.display-title--cream {
+  --face: var(--cream);
+  --edge: var(--pink);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* ---------- Buttons ---------- */
+
+.btn {
+  --bg: var(--paper);
+  --fg: var(--pink);
+  --shadow: var(--purple);
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 52px;
+  padding: 0.7em 1.5em;
+  border: 3px solid var(--shadow);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0.18em 0.18em 0 var(--shadow);
+  transition:
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 0.26em 0.26em 0 var(--shadow);
+}
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0.05em 0.05em 0 var(--shadow);
+}
+.btn--pink {
+  --bg: var(--pink);
+  --fg: var(--paper);
+}
+.btn--ghost {
+  --bg: transparent;
+  --fg: var(--paper);
+  --shadow: var(--paper);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- Art ---------- */
+
+.sticker {
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.22));
+  overflow: visible;
+}
+.art-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.art-mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.art-sans {
+  font-family: var(--font-body);
+}
+.art-hand {
+  font-family: var(--font-hand);
+}
+
+.squiggle {
+  position: absolute;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

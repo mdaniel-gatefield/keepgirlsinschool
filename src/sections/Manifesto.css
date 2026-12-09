@@ -1,0 +1,126 @@
+.manifesto {
+  background: var(--pink-light);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.manifesto__title {
+  position: relative;
+  margin: 0;
+  width: min(1000px, 86vw);
+}
+.manifesto__title img {
+  width: 100%;
+  height: auto;
+}
+.manifesto__title .manifesto__books {
+  position: absolute;
+  top: 52%;
+  width: clamp(64px, 10vw, 150px);
+  filter: drop-shadow(4px 6px 0 rgb(53 25 71 / 0.35));
+}
+.manifesto__books--l {
+  left: -4%;
+  transform: rotate(-8deg);
+}
+.manifesto__books--r {
+  right: -4%;
+  transform: rotate(8deg);
+}
+
+.manifesto__label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 36px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-shadow: 2px 2px 0 var(--purple);
+}
+
+.manifesto__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+  width: min(1280px, 100%);
+  margin: clamp(16px, 3vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1000px;
+}
+
+.commitment-wrap {
+  transform: rotate(var(--tilt));
+}
+.commitment-wrap:nth-child(2) {
+  margin-top: clamp(0px, 4vw, 60px);
+}
+
+.commitment {
+  height: 100%;
+  padding: clamp(22px, 2.4vw, 34px);
+  background: var(--pink);
+  color: var(--ink);
+  border-radius: 22px;
+  box-shadow: 12px 12px 0 var(--purple);
+  transform-style: preserve-3d;
+  font-size: clamp(15px, 1.1vw, 17px);
+}
+.commitment p {
+  margin: 0 0 0.8em;
+}
+.commitment__n {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  background: var(--purple);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.commitment__title {
+  margin: 0.4em 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--purple);
+  text-wrap: balance;
+}
+.commitment__lead {
+  font-weight: 800;
+}
+.commitment__ask {
+  padding-top: 0.8em;
+  border-top: 2px dashed var(--purple);
+  font-family: var(--font-hand);
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: var(--purple);
+}
+.commitment__ask span {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .manifesto__cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+  .commitment-wrap:nth-child(2) {
+    margin-top: 0;
+  }
+}

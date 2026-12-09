@@ -1,0 +1,41 @@
+.tear {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tear__circle {
+  position: fixed;
+  border-radius: 50%;
+  background: var(--paper-sheet);
+}
+
+.tear__emblem {
+  position: fixed;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.tear__half {
+  position: fixed;
+  inset: -2vh -2vw;
+  will-change: transform;
+  filter: drop-shadow(0 0 8px rgb(0 0 0 / 0.3));
+}
+
+.tear__fibre,
+.tear__paper {
+  position: absolute;
+  inset: 0;
+}
+/* The white torn edge of the paper */
+.tear__fibre {
+  background: #fbfaf5;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+.tear__paper {
+  background-color: var(--paper-sheet);
+}

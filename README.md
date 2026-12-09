@@ -1,16 +1,29 @@
-# React + Vite
+# Girls’ Education Party: Keep Every Girl in School
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+One-page scrollytelling site built with Vite + React, GSAP (ScrollTrigger) and Lenis.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Where things live
 
-## React Compiler
+- `src/content/copy.js`: all copy (from the creative brief), translations, flag bearers, footer socials
+- `src/sections/`: one file per section, in page order (`App.jsx`)
+- `src/components/art/JourneyArt.jsx`: SVG props for the Hauwa & Jennifer journey
+- `src/components/card/`: the citizen card (HTML/CSS, exported to PNG with html-to-image)
+- `src/lib/analytics.js`: Supabase analytics (no-op until configured)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Analytics setup
 
-## Expanding the Oxlint configuration
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
+2. Copy `.env.example` to `.env` and fill in the project URL and anon key.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The site only ever inserts rows. Photos and signatures stay in the visitor’s browser.
+
+## Pending content
+
+- Flag bearers: fill `FLAG_BEARERS.people` with `{ name, role, photo, quote }`.
+- Footer socials: add `href`s to `SOCIALS`.
+- Yoruba, Hausa and Igbo translations in `KEEP_GIRLS` need review.
