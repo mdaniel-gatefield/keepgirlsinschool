@@ -104,16 +104,23 @@ export default function RunawayButton({ boundsRef, onGiveUp }) {
     setTimeout(onGiveUp, 1300)
   }
 
+  // The slot keeps the original LEAVE footprint in the layout, so the button
+  // can run off and change its text without shifting ENTER beside it.
   return (
-    <button
-      ref={btn}
-      type="button"
-      className="btn btn--ghost runaway"
-      onPointerDown={onPointerDown}
-      onClick={onClick}
-      aria-live="polite"
-    >
-      {caught ? LEAVE_CAUGHT : LEAVE_TAUNTS[step]}
-    </button>
+    <span className="runaway-slot">
+      <span className="btn btn--ghost runaway-slot__ghost" aria-hidden="true">
+        {LEAVE_TAUNTS[0]}
+      </span>
+      <button
+        ref={btn}
+        type="button"
+        className="btn btn--ghost runaway"
+        onPointerDown={onPointerDown}
+        onClick={onClick}
+        aria-live="polite"
+      >
+        {caught ? LEAVE_CAUGHT : LEAVE_TAUNTS[step]}
+      </button>
+    </span>
   )
 }

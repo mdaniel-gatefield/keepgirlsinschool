@@ -1,133 +1,128 @@
 import { forwardRef, useImperativeHandle, useMemo, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/motion'
-import logo from '../assets/img/logo.webp'
 import './TearOverlay.css'
 
-// A jagged horizontal tear line, shared by both halves so they fit together.
-function tearLine(n = 30) {
+const { random } = gsap.utils
+
+/*
+ * A hand-torn line across the sheet. Real tears wander: a slight diagonal
+ * drift, a couple of slow waves, a random walk for the uneven pull, and fine
+ * jitter on top so the edge never reads as a zigzag. Values are % of height.
+ */
+function tearLine(n = 160) {
+  const drift = random(-7, 7)
+  const waves = [
+    { amp: random(1.2, 2.4), freq: random(1.2, 2.2), phase: random(0, Math.PI * 2) },
+    { amp: random(0.5, 1.1), freq: random(4, 7), phase: random(0, Math.PI * 2) },
+  ]
+  let walk = 0
   const pts = []
   for (let i = 0; i <= n; i++) {
-    const x = (i / n) * 100
-    const y = 50 + (i % 2 ? 1 : -1) * gsap.utils.random(0.6, 3.2) + gsap.utils.random(-1.5, 1.5)
-    pts.push([x, y])
+    const t = i / n
+    walk = walk * 0.85 + random(-0.35, 0.35)
+    const wave = waves.reduce((s, w) => s + w.amp * Math.sin(t * w.freq * Math.PI * 2 + w.phase), 0)
+    pts.push([t * 100, 50 + drift * (t - 0.5) + wave + walk + random(-0.12, 0.12)])
   }
   return pts
 }
 
-const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(', ')})`
+// The white paper core shows along a torn edge in an uneven, fuzzy strip.
+function fibreLine(line, dir) {
+  let w = random(0.3, 0.8)
+  return line.map(([x, y]) => {
+    w = Math.min(1.1, Math.max(0.15, w + random(-0.12, 0.12)))
+    return [x, y + dir * (w + random(0, 0.12))]
+  })
+}
+
+const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(', ')})`
 
 /**
- * ENTER transition: the emblem grows to fill the screen, becomes a sheet of
- * party paper, and the paper rips in two to reveal the next section.
+ * ENTER transition: a fresh sheet of the page's paper covers the screen and
+ * is torn in two, the rip running from the left edge to the right, and the
+ * halves fall away to reveal the next section.
  */
 const TearOverlay = forwardRef(function TearOverlay(_, ref) {
   const root = useRef(null)
-  const circle = useRef(null)
-  const emblem = useRef(null)
   const top = useRef(null)
   const bottom = useRef(null)
 
-  const clips = useMemo(() => {
+  const tear = useMemo(() => {
     const line = tearLine()
     const rev = [...line].reverse()
-    const fibre = (d) => line.map(([x, y]) => [x, y + d])
     return {
+      // Both halves hinge on where the tear ends, so the rip opens from the
+      // left: the top half turns clockwise (left end lifts), the bottom the other way.
+      pivot: `100% ${line[line.length - 1][1]}%`,
       top: poly([[0, 0], [100, 0], ...rev]),
-      topFibre: poly([[0, 0], [100, 0], ...[...fibre(1.4)].reverse()]),
+      topFibre: poly([[0, 0], [100, 0], ...fibreLine(line, 1).reverse()]),
       bottom: poly([...line, [100, 100], [0, 100]]),
-      bottomFibre: poly([...fibre(-1.4), [100, 100], [0, 100]]),
+      bottomFibre: poly([...fibreLine(line, -1), [100, 100], [0, 100]]),
     }
   }, [])
 
   useImperativeHandle(ref, () => ({
-    play(fromEl, onCovered) {
+    play(_fromEl, onCovered) {
       return new Promise((resolve) => {
-        const reduced = prefersReducedMotion()
-        const r = fromEl?.getBoundingClientRect() ?? {
-          left: innerWidth / 2 - 60,
-          top: innerHeight / 2 - 60,
-          width: 120,
-          height: 120,
-        }
-        const size = Math.max(r.width, r.height)
-        const cover = (Math.hypot(innerWidth, innerHeight) / size) * 1.1
         const halves = [top.current, bottom.current]
-
-        gsap.set(root.current, { autoAlpha: 1 })
-        gsap.set([circle.current, emblem.current], {
-          left: r.left + r.width / 2 - size / 2,
-          top: r.top + r.height / 2 - size / 2,
-          width: size,
-          height: size,
-          scale: 1,
-          autoAlpha: 1,
-        })
-        gsap.set(halves, { autoAlpha: 0, yPercent: 0, rotation: 0 })
-        if (fromEl) gsap.set(fromEl, { autoAlpha: 0 })
+        gsap.set(halves, { x: 0, yPercent: 0, rotation: 0, transformOrigin: tear.pivot })
+        gsap.set(root.current, { autoAlpha: 0 })
 
         const tl = gsap.timeline({
           onComplete: () => {
             gsap.set(root.current, { autoAlpha: 0 })
-            if (fromEl) gsap.set(fromEl, { autoAlpha: 1 })
             resolve()
           },
         })
 
-        if (reduced) {
-          tl.set(halves, { autoAlpha: 1 })
+        if (prefersReducedMotion()) {
+          tl.to(root.current, { autoAlpha: 1, duration: 0.3 })
             .add(onCovered)
-            .to(halves, { autoAlpha: 0, duration: 0.4 })
+            .to(root.current, { autoAlpha: 0, duration: 0.4 })
           return
         }
 
-        tl.to(emblem.current, { scale: 1.25, rotation: -15, duration: 0.35, ease: 'back.in(2)' })
-          .to(
-            emblem.current,
-            {
-              left: innerWidth / 2 - size / 2,
-              top: innerHeight / 2 - size / 2,
-              scale: 3,
-              rotation: 360,
-              duration: 0.7,
-              ease: 'power3.inOut',
-            },
-          )
-          .to(
-            circle.current,
-            {
-              left: innerWidth / 2 - size / 2,
-              top: innerHeight / 2 - size / 2,
-              scale: cover,
-              duration: 0.9,
-              ease: 'power3.in',
-            },
-            '<0.2',
-          )
-          .to(emblem.current, { scale: 6, autoAlpha: 0, duration: 0.4, ease: 'power2.in' }, '-=0.35')
-          .set(halves, { autoAlpha: 1 })
-          .set(circle.current, { autoAlpha: 0 })
+        tl.to(root.current, { autoAlpha: 1, duration: 0.35, ease: 'power1.out' })
           .add(onCovered)
-          // Tug before the rip
-          .to(top.current, { yPercent: -1.5, rotation: -0.6, duration: 0.12, ease: 'power1.inOut', repeat: 3, yoyo: true }, '+=0.15')
-          .to(bottom.current, { yPercent: 1.5, rotation: 0.6, duration: 0.12, ease: 'power1.inOut', repeat: 3, yoyo: true }, '<')
-          .to(top.current, { yPercent: -105, rotation: -5, duration: 1, ease: 'power3.in' })
-          .to(bottom.current, { yPercent: 105, rotation: 4, duration: 1, ease: 'power3.in' }, '<0.05')
+          // Tension: the sheet is gripped and pulled before it gives
+          .to(top.current, { yPercent: -0.4, duration: 0.18, ease: 'power2.out' }, '+=0.1')
+          .to(bottom.current, { yPercent: 0.4, duration: 0.18, ease: 'power2.out' }, '<')
+          // The rip runs across in uneven pulls, catching on the fibres
+          .to(top.current, {
+            keyframes: [
+              { rotation: 0.9, duration: 0.22, ease: 'power2.out' },
+              { rotation: 1.4, duration: 0.16, ease: 'none' },
+              { rotation: 3.4, duration: 0.28, ease: 'power2.in' },
+            ],
+          })
+          .to(
+            bottom.current,
+            {
+              keyframes: [
+                { rotation: -0.7, duration: 0.22, ease: 'power2.out' },
+                { rotation: -1.1, duration: 0.16, ease: 'none' },
+                { rotation: -2.8, duration: 0.28, ease: 'power2.in' },
+              ],
+            },
+            '<',
+          )
+          // Torn free: the halves drop away
+          .to(top.current, { yPercent: -112, x: '-3vw', rotation: 9, duration: 0.85, ease: 'power3.in' })
+          .to(bottom.current, { yPercent: 112, x: '2vw', rotation: -7, duration: 0.85, ease: 'power3.in' }, '<0.04')
       })
     },
   }))
 
   return (
     <div className="tear" ref={root} aria-hidden="true">
-      <div className="tear__circle" ref={circle} />
       <div className="tear__half" ref={top}>
-        <div className="tear__fibre" style={{ clipPath: clips.topFibre }} />
-        <div className="tear__paper paper-bg" style={{ clipPath: clips.top }} />
+        <div className="tear__fibre" style={{ clipPath: tear.topFibre }} />
+        <div className="tear__paper paper-bg" style={{ clipPath: tear.top }} />
       </div>
       <div className="tear__half" ref={bottom}>
-        <div className="tear__fibre" style={{ clipPath: clips.bottomFibre }} />
-        <div className="tear__paper paper-bg" style={{ clipPath: clips.bottom }} />
+        <div className="tear__fibre" style={{ clipPath: tear.bottomFibre }} />
+        <div className="tear__paper paper-bg" style={{ clipPath: tear.bottom }} />
       </div>
-      <img className="tear__emblem" ref={emblem} src={logo} alt="" />
     </div>
   )
 })

@@ -88,6 +88,22 @@
   padding-inline: 1.8em;
   font-size: clamp(20px, 2vw, 30px);
 }
+/* LEAVE runs from an invisible placeholder of its starting size, so its
+   dodging and longer taunts never push ENTER around */
+.runaway-slot {
+  position: relative;
+  display: inline-flex;
+}
+.runaway-slot__ghost {
+  visibility: hidden;
+}
+.runaway {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
 /* LEAVE on paper: purple outline instead of white */
 .hero .btn--ghost {
   --fg: var(--purple);

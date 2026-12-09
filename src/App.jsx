@@ -38,11 +38,14 @@ export default function App() {
       if (entering.current) return
       entering.current = true
       track('enter_party', { via })
+      // Jump to the target while the sheet covers the page, but keep scrolling
+      // locked until the tear has finished, so scrolling during the animation
+      // can't carry the reader past the section it reveals.
       await tearRef.current.play(fromEl, () => {
-        unlockScroll()
-        scrollToId(target, { immediate: true })
+        scrollToId(target, { immediate: true, force: true })
         ScrollTrigger.refresh()
       })
+      unlockScroll()
       setPhase('entered')
     },
     [],

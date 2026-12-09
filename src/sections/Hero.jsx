@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, prefersReducedMotion, scrollToId } from '../lib/motion'
 import { HERO } from '../content/copy'
 import RunawayButton from '../components/RunawayButton'
 import titleHero from '../assets/img/title-hero-curved.webp'
@@ -35,7 +35,14 @@ export default function Hero({ ready, entered, onEnter }) {
         .from(q('.hero__emblem'), { scale: 0, rotation: -120, duration: 0.9 }, '<0.1')
         .from(q('.hero__tagline'), { y: 30, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
         .from(q('.hero__slogan'), { y: 20, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, '-=0.45')
-        .from(q('.hero__actions > *'), { y: 30, autoAlpha: 0, stagger: 0.12, duration: 0.6 }, '-=0.35')
+        .fromTo(
+          q('.hero__actions > *'),
+          { y: 30, autoAlpha: 0 },
+          // Explicit end state: a plain .from() can record a stale offset as its
+          // target (dev double-mount) and leave ENTER sitting 30px low.
+          { y: 0, autoAlpha: 1, stagger: 0.12, duration: 0.6 },
+          '-=0.35',
+        )
         .from(q('.hero__floater'), { scale: 0, autoAlpha: 0, stagger: 0.08, duration: 0.7 }, '-=0.6')
     },
     { scope: root },
@@ -130,10 +137,15 @@ export default function Hero({ ready, entered, onEnter }) {
         </div>
         <p className="hero__slogan">{HERO.slogan}</p>
         <div className="hero__actions">
-          <button type="button" className="btn btn--pink" onClick={() => onEnter(emblem.current)}>
+          {/* Once inside, Enter just takes you back down and the Leave gag is over */}
+          <button
+            type="button"
+            className="btn btn--pink"
+            onClick={() => (entered ? scrollToId('why') : onEnter(emblem.current))}
+          >
             {HERO.enter}
           </button>
-          <RunawayButton boundsRef={root} onGiveUp={() => onEnter(emblem.current, { via: 'leave' })} />
+          {!entered && <RunawayButton boundsRef={root} onGiveUp={() => onEnter(emblem.current, { via: 'leave' })} />}
         </div>
       </div>
     </section>

@@ -7,23 +7,12 @@
   opacity: 0;
 }
 
-.tear__circle {
-  position: fixed;
-  border-radius: 50%;
-  background: var(--paper-sheet);
-}
-
-.tear__emblem {
-  position: fixed;
-  object-fit: contain;
-  z-index: 2;
-}
-
+/* Oversized so the corners never show while the halves rotate open */
 .tear__half {
   position: fixed;
-  inset: -2vh -2vw;
+  inset: -5vh -5vw;
   will-change: transform;
-  filter: drop-shadow(0 0 8px rgb(0 0 0 / 0.3));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.22));
 }
 
 .tear__fibre,
@@ -31,10 +20,9 @@
   position: absolute;
   inset: 0;
 }
-/* The white torn edge of the paper */
+/* The pale core of the paper, showing along the torn edge */
 .tear__fibre {
-  background: #fbfaf5;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  background: #fdfcf8;
 }
 .tear__paper {
   background-color: var(--paper-sheet);
