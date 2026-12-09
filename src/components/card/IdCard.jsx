@@ -14,7 +14,7 @@ const Stars = ({ n }) => (
  * change and it exports crisply. Sized with container query units, so it
  * looks the same at any width.
  */
-const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, slogan, photo, signature }, ref) {
+const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, photo, signature }, ref) {
   return (
     <div className="idcard-frame">
       <div className={`idcard idcard--${theme}`} ref={ref}>
@@ -31,25 +31,28 @@ const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, slo
           </div>
 
           <div className="idcard__fields">
-            <p className="idcard__field">
-              <span>Issued to</span>
-              <b className="idcard__hand">{name || 'Your name'}</b>
-            </p>
-            <p className="idcard__field">
-              <span>Place of Issue</span>
-              <b className="idcard__hand">{state || 'Nigeria'}</b>
-            </p>
-            <p className="idcard__field">
-              <span>Date of Issue</span>
-              <b className="idcard__hand">{date}</b>
-            </p>
-            <p className="idcard__id">
-              GEP ID <b>{gepId}</b>
-            </p>
+            <div className="idcard__details">
+              <p className="idcard__field">
+                <span>Issued to</span>
+                <b className="idcard__hand">{name || 'Your name'}</b>
+              </p>
+              <p className="idcard__field">
+                <span>Place of Issue</span>
+                <b className="idcard__hand">{state || 'Nigeria'}</b>
+              </p>
+              <p className="idcard__field">
+                <span>Date of Issue</span>
+                <b className="idcard__hand">{date}</b>
+              </p>
+              <p className="idcard__id">
+                GEP ID <b>{gepId}</b>
+              </p>
+            </div>
 
-            <p className="idcard__license-title">License of Membership</p>
-            <p className="idcard__license">{CARD.license}</p>
-            <p className="idcard__slogan">{slogan}</p>
+            <div className="idcard__licence-block">
+              <p className="idcard__license-title">License of Membership</p>
+              <p className="idcard__license">{CARD.license}</p>
+            </div>
 
             <div className="idcard__sign">
               {signature && <img className="idcard__sig" src={signature} alt="" />}

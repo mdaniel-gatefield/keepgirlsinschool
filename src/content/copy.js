@@ -130,9 +130,7 @@ export const CARD = {
   intro: 'Get your digital Citizen Card and show everyone where you stand.',
   cta: 'Get my citizen card',
   step1: 'First things first. What should we call you?',
-  step2: 'Pick your card. Pick your slogan.',
   step3: 'Look who’s officially with the party!',
-  slogans: ['Keep every girl in school.', 'Anything for the girls.', 'Nothing about girls without girls.'],
   license:
     'This is to certify that the holder of this card believes every girl deserves the opportunity to go to school, complete her education and choose her own future.',
   privacy:

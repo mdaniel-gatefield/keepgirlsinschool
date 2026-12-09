@@ -14,13 +14,13 @@ const newId = () =>
   `GEP-${new Date().getFullYear()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
 const today = () => new Date().toLocaleDateString('en-GB')
 
-const EMPTY = { name: '', state: '', photo: null, signature: null, theme: 'purple', slogan: CARD.slogans[0] }
+const EMPTY = { name: '', state: '', photo: null, signature: null, theme: 'purple' }
 
 export default function CitizenCard() {
   const root = useRef(null)
   const cardRef = useRef(null)
   const formRef = useRef(null)
-  const [step, setStep] = useState(0) // 0 intro, 1 who, 2 style, 3 ready
+  const [step, setStep] = useState(0) // 0 intro, 1 details, 2 ready
   const [data, setData] = useState(EMPTY)
   const [gepId, setGepId] = useState(newId)
   const [tinted, setTinted] = useState(null)
@@ -84,17 +84,16 @@ export default function CitizenCard() {
       name: data.name.trim(),
       state: data.state,
       color: data.theme,
-      slogan: data.slogan,
       hasPhoto: Boolean(data.photo),
       hasSignature: Boolean(data.signature),
     })
-    setStep(3)
+    setStep(2)
     if (!prefersReducedMotion()) {
       gsap
         .timeline()
         .to(cardRef.current, { rotationY: 360, scale: 1.06, duration: 0.9, ease: 'power3.inOut' })
         .to(cardRef.current, { scale: 1, duration: 0.4, ease: 'back.out(3)' })
-        .fromTo(root.current.querySelector('.idcard__stamp'), { scale: 3, opacity: 0 }, { scale: 1, opacity: 0.5, duration: 0.4, ease: 'power4.in' }, '-=0.3')
+        .fromTo(root.current.querySelector('.idcard__stamp'), { scale: 3, opacity: 0 }, { scale: 1, opacity: 0.55, duration: 0.4, ease: 'power4.in' }, '-=0.3')
     }
   }
 
@@ -170,7 +169,6 @@ export default function CitizenCard() {
             state={data.state}
             date={date}
             gepId={gepId}
-            slogan={data.slogan}
             photo={data.photo}
             signature={tinted}
           />
@@ -186,14 +184,7 @@ export default function CitizenCard() {
           )}
 
           {step === 1 && (
-            <form
-              ref={formRef}
-              className="cc__form"
-              onSubmit={(e) => {
-                e.preventDefault()
-                setStep(2)
-              }}
-            >
+            <form ref={formRef} className="cc__form" onSubmit={generate}>
               <p className="cc__step">Step 01 · Tell us who you are</p>
               <h3 tabIndex={-1}>{CARD.step1}</h3>
 
@@ -221,6 +212,25 @@ export default function CitizenCard() {
                 ))}
               </select>
 
+              <fieldset className="cc__fieldset">
+                <legend className="cc__label">Card colour</legend>
+                <div className="cc__swatches">
+                  {CARD_THEMES.map((t) => (
+                    <label key={t.id} className="cc__swatch">
+                      <input
+                        type="radio"
+                        name="theme"
+                        value={t.id}
+                        checked={data.theme === t.id}
+                        onChange={() => set({ theme: t.id })}
+                      />
+                      <span className="cc__swatch-dot" style={{ background: t.swatch }} />
+                      {t.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
               <span className="cc__label" id="cc-photo-label">
                 Portrait <span>(optional)</span>
               </span>
@@ -243,61 +253,14 @@ export default function CitizenCard() {
 
               <p className="cc__privacy">{CARD.privacy}</p>
               <button type="submit" className="btn btn--pink" disabled={!data.name.trim()}>
-                Continue
+                Generate card
               </button>
             </form>
           )}
 
           {step === 2 && (
-            <form ref={formRef} className="cc__form" onSubmit={generate}>
-              <p className="cc__step">Step 02 · Make it yours</p>
-              <h3 tabIndex={-1}>{CARD.step2}</h3>
-
-              <fieldset className="cc__fieldset">
-                <legend className="cc__label">Card colour</legend>
-                <div className="cc__swatches">
-                  {CARD_THEMES.map((t) => (
-                    <label key={t.id} className="cc__swatch">
-                      <input
-                        type="radio"
-                        name="theme"
-                        value={t.id}
-                        checked={data.theme === t.id}
-                        onChange={() => set({ theme: t.id })}
-                      />
-                      <span className="cc__swatch-dot" style={{ background: t.swatch }} />
-                      {t.label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="cc__fieldset">
-                <legend className="cc__label">Slogan</legend>
-                <div className="cc__slogans">
-                  {CARD.slogans.map((s) => (
-                    <label key={s} className="cc__slogan">
-                      <input type="radio" name="slogan" value={s} checked={data.slogan === s} onChange={() => set({ slogan: s })} />
-                      <span>{s}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="cc__row">
-                <button type="button" className="cc__link" onClick={() => setStep(1)}>
-                  ← Back
-                </button>
-                <button type="submit" className="btn btn--pink">
-                  Generate my card
-                </button>
-              </div>
-            </form>
-          )}
-
-          {step === 3 && (
             <div ref={formRef} className="cc__form cc__done">
-              <p className="cc__step">Step 03 · Your card is ready!</p>
+              <p className="cc__step">Step 02 · Your card is ready!</p>
               <h3 tabIndex={-1}>{CARD.step3}</h3>
               <p>
                 Welcome, <strong>{data.name.trim()}</strong>. Your GEP ID is <strong>{gepId}</strong>.

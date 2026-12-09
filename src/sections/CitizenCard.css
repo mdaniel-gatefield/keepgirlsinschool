@@ -105,6 +105,15 @@
   font-family: var(--font-mono);
   font-size: 16px;
 }
+/* Custom caret, inset from the edge to line up with the text padding */
+select.cc__input {
+  appearance: none;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%23351947' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  cursor: pointer;
+}
 .cc__input:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 1px;
@@ -119,8 +128,14 @@
 .cc__upload {
   --fg: var(--purple);
   --shadow: var(--purple);
-  font-size: 16px;
-  min-height: 46px;
+  min-height: 0;
+  padding: 0.45em 1.1em;
+  border-width: 2px;
+  font-size: 14px;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+.cc__upload:hover {
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 .cc__upload:focus-within {
   outline: 3px solid var(--pink);
@@ -193,16 +208,17 @@
 }
 .cc__swatches {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-top: 8px;
 }
 .cc__swatch {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 6px;
   border: 2px solid rgb(53 25 71 / 0.2);
   border-radius: 16px;
   font-family: var(--font-mono);
@@ -211,8 +227,7 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-.cc__swatch input,
-.cc__slogan input {
+.cc__swatch input {
   position: absolute;
   opacity: 0;
 }
@@ -220,45 +235,16 @@
   border-color: var(--purple);
   background: #fff3c4;
 }
-.cc__swatch:has(input:focus-visible),
-.cc__slogan:has(input:focus-visible) {
+.cc__swatch:has(input:focus-visible) {
   outline: 3px solid var(--pink);
   outline-offset: 2px;
 }
 .cc__swatch-dot {
-  width: 26px;
-  height: 26px;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   border: 2px solid rgb(0 0 0 / 0.15);
-}
-
-.cc__slogans {
-  display: grid;
-  gap: 8px;
-  margin-top: 8px;
-}
-.cc__slogan {
-  position: relative;
-  padding: 12px 16px;
-  border: 2px solid rgb(53 25 71 / 0.2);
-  border-radius: 14px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.cc__slogan:has(input:checked) {
-  border-color: var(--purple);
-  background: #fff3c4;
-}
-
-.cc__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 12px;
 }
 
 .cc__actions {

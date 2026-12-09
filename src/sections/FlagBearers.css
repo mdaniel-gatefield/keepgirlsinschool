@@ -11,15 +11,30 @@
   z-index: 1;
 }
 
+/* The flags stand the full height of the section, pole on the floor,
+   framing the photos from bottom to top. */
 .bearers__flag {
   position: absolute;
-  top: 8%;
-  width: clamp(80px, 12vw, 200px);
+  top: 3%;
+  bottom: 0;
   pointer-events: none;
 }
 .bearers__flag img {
-  width: 100%;
-  height: auto;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+/* Narrower screens don't have room beside the photos: back to a small flag */
+@media (max-width: 1200px) {
+  .bearers__flag {
+    top: 8%;
+    bottom: auto;
+    width: clamp(80px, 12vw, 200px);
+  }
+  .bearers__flag img {
+    width: 100%;
+    height: auto;
+  }
 }
 .bearers__flag--l {
   left: -1%;

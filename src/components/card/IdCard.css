@@ -101,93 +101,97 @@
   mix-blend-mode: normal;
 }
 
+/* Right column: details at the top, licence in the middle, signature at the
+   foot, spread evenly so the column is filled with no dead gap. */
 .idcard__fields {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6cqw;
   min-width: 0;
+}
+.idcard__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
 }
 
 .idcard__field {
   display: flex;
   align-items: baseline;
-  gap: 0.8cqw;
-  padding-bottom: 0.2cqw;
+  gap: 1cqw;
+  padding-bottom: 0.4cqw;
   border-bottom: 0.18cqw dotted var(--rule);
   font-weight: 700;
+  font-size: 1.75cqw;
   white-space: nowrap;
-}
-.idcard__field + .idcard__field {
-  margin-top: 0.9cqw !important;
 }
 .idcard__field span {
   flex-shrink: 0;
+  opacity: 0.85;
 }
 .idcard__hand {
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-hand);
   font-weight: 400;
-  font-size: 2.1cqw;
-  line-height: 1.2;
+  font-size: 2.7cqw;
+  line-height: 1.25;
 }
 
 .idcard__id {
-  margin-top: 1cqw !important;
-  font-size: 1.4cqw;
+  font-weight: 700;
+  font-size: 1.6cqw;
   letter-spacing: 0.08em;
 }
 .idcard__id b {
   margin-left: 0.5em;
-  padding: 0.1em 0.5em;
-  border: 0.15cqw solid var(--ink);
+  padding: 0.15em 0.6em;
+  border: 0.18cqw solid var(--ink);
 }
 
-.idcard__license-title {
-  margin-top: 1.2cqw !important;
+.idcard__licence-block {
+  display: grid;
+  gap: 0.6cqw;
   text-align: center;
+}
+.idcard__license-title {
   font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 1.7cqw;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .idcard__license {
-  margin-top: 0.4cqw !important;
-  text-align: center;
-  font-size: 1.35cqw;
-}
-.idcard__slogan {
-  margin-top: 0.8cqw !important;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 2cqw;
-  text-transform: uppercase;
+  font-size: 1.5cqw;
+  line-height: 1.45;
 }
 
 .idcard__sign {
   position: relative;
-  margin-top: auto;
-  padding-top: 0.4cqw;
+  margin-top: 5.6cqw;
+  padding-top: 0.5cqw;
   border-top: 0.18cqw dotted var(--rule);
   text-align: right;
   font-weight: 700;
-  font-size: 1.3cqw;
+  font-size: 1.4cqw;
 }
 .idcard__sig {
   position: absolute;
-  right: 18%;
-  bottom: 70%;
+  right: 6%;
+  bottom: 100%;
   height: 5.6cqw;
   width: auto;
-  max-width: 60%;
+  max-width: 70%;
   object-fit: contain;
 }
 
+/* Party stamp pressed over the corner of the photo, like a real ID */
 .idcard__stamp {
   position: absolute;
-  right: 4cqw;
-  bottom: 4.6cqw;
-  width: 13cqw;
-  opacity: 0.5;
+  left: 27cqw;
+  bottom: 5cqw;
+  width: 12cqw;
+  opacity: 0.55;
   transform: rotate(-14deg);
   pointer-events: none;
 }

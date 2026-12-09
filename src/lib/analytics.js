@@ -50,13 +50,12 @@ export function track(name, props = {}) {
 }
 
 /** One row per generated citizen card. Photo and signature are never sent. */
-export function recordCard({ gepId, name, state, color, slogan, hasPhoto, hasSignature }) {
+export function recordCard({ gepId, name, state, color, hasPhoto, hasSignature }) {
   return insert('citizen_cards', {
     gep_id: gepId,
     name,
     state: state || null,
     card_color: color,
-    slogan,
     has_photo: hasPhoto,
     has_signature: hasSignature,
     session_id: sessionId(),
