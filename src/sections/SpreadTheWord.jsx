@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap, scrollToId } from '../lib/motion'
 import { SPREAD } from '../content/copy'
+import { track } from '../lib/analytics'
 import bus from '../assets/img/bus.webp'
 import head1 from '../assets/img/girl1-head.webp'
 import head2 from '../assets/img/girl2-head.webp'
@@ -32,7 +33,7 @@ export default function SpreadTheWord() {
   )
 
   return (
-    <section className="section spread" ref={root} aria-labelledby="spread-title">
+    <section id="spread" className="section spread" ref={root} aria-labelledby="spread-title">
       <h2 id="spread-title" className="display-title spread__title">
         {SPREAD.title}
       </h2>
@@ -40,7 +41,10 @@ export default function SpreadTheWord() {
         <p key={t}>{t}</p>
       ))}
       <p className="spread__slogan">{SPREAD.slogan}</p>
-      <button type="button" className="btn" onClick={() => scrollToId('hero', { duration: 2.2 })}>
+      <button type="button" className="btn" onClick={() => {
+          track('back_to_top')
+          scrollToId('hero', { duration: 2.2 })
+        }}>
         ↑ {SPREAD.top}
       </button>
 

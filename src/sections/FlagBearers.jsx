@@ -70,8 +70,10 @@ export default function FlagBearers() {
               )}
               {p.quote && <blockquote className="bearer__quote">“{p.quote}”</blockquote>}
             </div>
-            <p className="bearer__role">{p.role}</p>
-            <p className="bearer__name">{p.name}</p>
+            <div className="bearer__text">
+              <p className="bearer__role">{p.role}</p>
+              <p className="bearer__name">{p.name}</p>
+            </div>
           </li>
         ))}
       </ul>

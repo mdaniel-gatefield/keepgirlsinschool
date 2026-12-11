@@ -282,12 +282,9 @@
   cursor: pointer;
   transition: background 0.2s;
 }
-.cc__upload:hover {
-  background: rgb(255 147 236 / 0.2);
-}
+.cc__upload:hover,
 .cc__upload:focus-within {
-  outline: 3px solid var(--pink);
-  outline-offset: 2px;
+  background: rgb(255 147 236 / 0.2);
 }
 .cc__upload img {
   width: 42px;
@@ -332,9 +329,14 @@
 .cc__input::placeholder {
   color: rgb(53 25 71 / 0.45);
 }
+/* No focus ring: the focused field just lightens */
+.cc__input {
+  transition: background-color 0.15s;
+}
+.cc__input:focus,
 .cc__input:focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 1px;
+  outline: none;
+  background-color: #fff;
 }
 /* Custom caret, inset to line up with the text padding */
 select.cc__input {
@@ -409,8 +411,7 @@ select.cc__input {
   border-color: var(--purple);
 }
 .cc__swatch:has(input:focus-visible) {
-  outline: 3px solid var(--pink);
-  outline-offset: 2px;
+  border-color: var(--pink);
 }
 .cc__swatch-dot {
   width: 24px;

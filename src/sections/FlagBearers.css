@@ -128,14 +128,49 @@
   text-transform: uppercase;
 }
 
+/* Phones: a zigzag column. Each bearer is a tilted photo with their role and
+   name beside it, alternating sides, so three cards read as one sequence
+   instead of a two-up grid with an orphan. The flags stand aside. */
 @media (max-width: 720px) {
+  .bearers__flag {
+    display: none;
+  }
   .bearers__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 28px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .bearer,
+  .bearer:nth-child(even) {
+    display: grid;
+    grid-template-columns: 56% 1fr;
+    align-items: center;
+    gap: 18px;
+    margin-top: 0;
+    text-align: left;
   }
   .bearer:nth-child(even) {
-    margin-top: 0;
+    grid-template-columns: 1fr 56%;
+    text-align: right;
   }
-  .bearers__flag {
-    opacity: 0.5;
+  .bearer:nth-child(even) .bearer__photo {
+    order: 2;
+  }
+  .bearer:nth-child(even) .bearer__text {
+    order: 1;
+  }
+  .bearer__photo {
+    box-shadow: 6px 6px 0 var(--purple);
+  }
+  .bearer__role {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .bearer__name {
+    margin-top: 0.25em;
+    font-size: 24px;
+    line-height: 1;
   }
 }

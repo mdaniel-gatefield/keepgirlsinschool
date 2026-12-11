@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { initSmoothScroll, resetToTop, lockScroll, unlockScroll, scrollToId, ScrollTrigger } from './lib/motion'
-import { track } from './lib/analytics'
+import { startAnalytics, track } from './lib/analytics'
 import Loader from './sections/Loader'
 import Menu from './components/Menu'
 import Hero from './sections/Hero'
@@ -21,6 +21,7 @@ export default function App() {
   const entering = useRef(false)
 
   useEffect(() => {
+    startAnalytics()
     initSmoothScroll()
     resetToTop()
     lockScroll()

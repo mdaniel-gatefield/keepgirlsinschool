@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { toPng } from 'html-to-image'
 import { gsap, scrollToId } from '../lib/motion'
-import { recordCard, track } from '../lib/analytics'
+import { recordCard, recordPoster, shareUrl, track } from '../lib/analytics'
 import { cutOut } from '../lib/cutout'
 import { CARD, STATES } from '../content/copy'
 import { CARD_THEMES } from '../content/cardThemes'
 import { MemberPoster, CampaignPoster } from '../components/card/Posters'
+import PositionPicker from '../components/card/PositionPicker'
 import flag from '../assets/img/flag.webp'
 import badgeDark from '../assets/img/badge-dark.webp'
 import './CitizenCard.css'
@@ -28,14 +29,24 @@ const readFile = (file) =>
     reader.readAsDataURL(file)
   })
 
-/** Save and share for a poster node. */
-function usePosterExport(ref, fileName) {
+/**
+ * Save and share for a poster node. Every attempt is tracked (with how it
+ * ended), and onFirst(action) runs the first time one succeeds, so each card
+ * or poster is recorded once however many times it's shared.
+ */
+function usePosterExport(ref, { kind, fileName, onFirst }) {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
+  const recorded = useRef(false)
 
   const render = () => {
     const node = ref.current
     return toPng(node, { pixelRatio: EXPORT_WIDTH / node.offsetWidth, cacheBust: true })
+  }
+  const succeeded = (action) => {
+    if (recorded.current) return
+    recorded.current = true
+    onFirst(action)
   }
 
   const save = async () => {
@@ -46,10 +57,11 @@ function usePosterExport(ref, fileName) {
       a.href = await render()
       a.download = fileName()
       a.click()
-      return true
+      track(`${kind}_save`, { result: 'saved' })
+      succeeded('save')
     } catch {
+      track(`${kind}_save`, { result: 'failed' })
       setNote('Sorry, we couldn’t make the image. Try again?')
-      return false
     } finally {
       setBusy(false)
     }
@@ -58,20 +70,30 @@ function usePosterExport(ref, fileName) {
   const share = async (text) => {
     setBusy(true)
     setNote('')
+    let method = 'none'
     try {
       const blob = await (await fetch(await render())).blob()
       const file = new File([blob], fileName(), { type: 'image/png' })
-      const payload = { title: 'Girls’ Education Party', text, url: location.origin }
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ ...payload, files: [file] })
-      else if (navigator.share) await navigator.share(payload)
-      else {
+      const payload = { title: 'Girls’ Education Party', text, url: shareUrl(kind) }
+      let result = 'shared'
+      if (navigator.canShare?.({ files: [file] })) {
+        method = 'image'
+        await navigator.share({ ...payload, files: [file] })
+      } else if (navigator.share) {
+        method = 'link'
+        await navigator.share(payload)
+      } else {
+        method = 'clipboard'
         await navigator.clipboard.writeText(`${text} ${payload.url}`)
+        result = 'link_copied'
         setNote('Link copied! Save your image and post it with the link.')
       }
-      return true
+      track(`${kind}_share`, { method, result })
+      succeeded('share')
     } catch (err) {
-      if (err?.name !== 'AbortError') setNote('Sharing isn’t available here. Save the image instead.')
-      return false
+      const cancelled = err?.name === 'AbortError'
+      track(`${kind}_share`, { method, result: cancelled ? 'cancelled' : 'failed' })
+      if (!cancelled) setNote('Sharing isn’t available here. Save the image instead.')
     } finally {
       setBusy(false)
     }
@@ -161,16 +183,21 @@ function MemberBuilder({ onBack }) {
   const [gepId] = useState(newId)
   const [d, setD] = useState({ photo: null, name: '', state: '', date: isoToday(), initials: '', theme: 'purple' })
   const set = (patch) => setD((v) => ({ ...v, ...patch }))
-  const recorded = useRef(false)
-  const ex = usePosterExport(poster, () => `gep-membership-card-${gepId}.png`)
   const theme = CARD_THEMES.find((t) => t.id === d.theme)
-
-  const record = (via) => {
-    track(`card_${via}`, { gepId })
-    if (recorded.current) return
-    recorded.current = true
-    recordCard({ gepId, name: d.name.trim(), state: d.state, color: d.theme, hasPhoto: Boolean(d.photo), hasSignature: Boolean(d.initials.trim()) })
-  }
+  const ex = usePosterExport(poster, {
+    kind: 'card',
+    fileName: () => `gep-membership-card-${gepId}.png`,
+    onFirst: (action) =>
+      recordCard({
+        firstAction: action,
+        gepId,
+        name: d.name.trim(),
+        state: d.state,
+        color: d.theme,
+        hasPhoto: Boolean(d.photo),
+        hasInitials: Boolean(d.initials.trim()),
+      }),
+  })
 
   return (
     <div className="cc__builder">
@@ -179,10 +206,8 @@ function MemberBuilder({ onBack }) {
         busy={ex.busy}
         note={ex.note}
         nameId="cc-name"
-        onSave={async () => (await ex.save()) && record('download')}
-        onShare={async () =>
-          (await ex.share('I just joined the Girls’ Education Party. Keep every girl in school! Get your card:')) && record('share')
-        }
+        onSave={ex.save}
+        onShare={() => ex.share('I just joined the Girls’ Education Party. Keep every girl in school! Get your card:')}
       >
         <MemberPoster
           ref={poster}
@@ -201,7 +226,10 @@ function MemberBuilder({ onBack }) {
       <form className="cc__form" onSubmit={(e) => e.preventDefault()}>
         <FormHead copy={CARD.member} onBack={onBack} />
 
-        <UploadBox id="cc-member-photo" photo={d.photo} onFile={async (f) => set({ photo: await readFile(f) })} onRemove={() => set({ photo: null })} />
+        <UploadBox id="cc-member-photo" photo={d.photo} onFile={async (f) => {
+            track('card_photo_upload')
+            set({ photo: await readFile(f) })
+          }} onRemove={() => set({ photo: null })} />
 
         <label className="cc__label" htmlFor="cc-name">
           Full name
@@ -281,7 +309,18 @@ function PosterBuilder({ onBack }) {
   const [status, setStatus] = useState('idle') // idle | working | done | failed
   const [useOriginal, setUseOriginal] = useState(false)
   const job = useRef(0)
-  const ex = usePosterExport(poster, () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}.png`)
+  const photoInUse = useOriginal || status === 'failed' ? original : cutout
+  const ex = usePosterExport(poster, {
+    kind: 'poster',
+    fileName: () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}.png`,
+    onFirst: (action) =>
+      recordPoster({
+        firstAction: action,
+        position: position.trim(),
+        hasPhoto: Boolean(photoInUse),
+        backgroundRemoved: Boolean(photoInUse) && photoInUse === cutout,
+      }),
+  })
 
   const onFile = async (file) => {
     const id = ++job.current
@@ -290,13 +329,17 @@ function PosterBuilder({ onBack }) {
     setCutout(null)
     setUseOriginal(false)
     setStatus('working')
+    track('poster_photo_upload')
+    const t0 = performance.now()
     try {
       const out = await cutOut(src)
       if (id !== job.current) return
+      track('poster_background_removal', { ok: true, ms: Math.round(performance.now() - t0) })
       setCutout(out)
       setStatus('done')
-    } catch {
+    } catch (err) {
       if (id !== job.current) return
+      track('poster_background_removal', { ok: false, ms: Math.round(performance.now() - t0), reason: String(err?.message || err).slice(0, 80) })
       setStatus('failed')
     }
   }
@@ -308,7 +351,7 @@ function PosterBuilder({ onBack }) {
     setStatus('idle')
   }
 
-  const photo = useOriginal || status === 'failed' ? original : cutout
+  const photo = photoInUse
   const uploadStatus = status === 'working' ? 'Removing background…' : null
 
   return (
@@ -318,8 +361,8 @@ function PosterBuilder({ onBack }) {
         busy={ex.busy || status === 'working'}
         note={ex.note}
         nameId="cc-poster-name"
-        onSave={async () => (await ex.save()) && track('poster_download')}
-        onShare={async () => (await ex.share('I’m running with the Girls’ Education Party. Keep every girl in school! Make yours:')) && track('poster_share')}
+        onSave={ex.save}
+        onShare={() => ex.share('I’m running with the Girls’ Education Party. Keep every girl in school! Make yours:')}
       >
         <CampaignPoster ref={poster} name={name.trim()} position={position.trim()} photo={photo} />
       </Preview>
@@ -333,7 +376,10 @@ function PosterBuilder({ onBack }) {
         )}
         {status === 'done' && (
           <label className="cc__check">
-            <input type="checkbox" checked={useOriginal} onChange={(e) => setUseOriginal(e.target.checked)} />
+            <input type="checkbox" checked={useOriginal} onChange={(e) => {
+                setUseOriginal(e.target.checked)
+                track('poster_keep_original_background', { on: e.target.checked })
+              }} />
             Keep the original background
           </label>
         )}
@@ -353,20 +399,14 @@ function PosterBuilder({ onBack }) {
         <label className="cc__label" htmlFor="cc-position">
           Position
         </label>
-        <input
+        <PositionPicker
           id="cc-position"
-          className="cc__input"
-          list="cc-positions"
           value={position}
-          onChange={(e) => setPosition(e.target.value)}
+          onChange={setPosition}
+          options={CARD.positions}
           maxLength={24}
           placeholder="e.g. President"
         />
-        <datalist id="cc-positions">
-          {CARD.positions.map((p) => (
-            <option key={p} value={p} />
-          ))}
-        </datalist>
 
         <p className="cc__privacy">{CARD.posterPrivacy}</p>
       </form>
@@ -419,7 +459,7 @@ export default function CitizenCard() {
   }, [mode])
 
   const open = (m) => {
-    track('card_open', { kind: m })
+    track(m === 'member' ? 'card_builder_open' : 'poster_builder_open')
     setMode(m)
   }
 

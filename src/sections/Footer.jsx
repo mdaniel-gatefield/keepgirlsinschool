@@ -1,4 +1,5 @@
 import { SOCIALS, DISCLAIMER } from '../content/copy'
+import { track } from '../lib/analytics'
 import title from '../assets/img/title-hero-curved.webp'
 import badgePink from '../assets/img/badge-pink.webp'
 import desk from '../assets/img/desk.webp'
@@ -27,7 +28,13 @@ export default function Footer() {
             {SOCIALS.map((s) => (
               <li key={s.label}>
                 {s.href ? (
-                  <a className="footer__pill" href={s.href} target="_blank" rel="noreferrer">
+                  <a
+                    className="footer__pill"
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => track('social_click', { network: s.label.toLowerCase() })}
+                  >
                     {s.label}
                   </a>
                 ) : (

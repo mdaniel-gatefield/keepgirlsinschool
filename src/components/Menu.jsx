@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, getLenis } from '../lib/motion'
 import { NAV } from '../content/copy'
+import { track } from '../lib/analytics'
 import menuImg from '../assets/img/menu.webp'
 import './Menu.css'
 
@@ -39,6 +40,7 @@ export default function Menu({ visible, onNavigate }) {
 
   const go = (e, id) => {
     e.preventDefault()
+    track('menu_nav', { target: id })
     setOpen(false)
     setTimeout(() => onNavigate(id), 350)
   }

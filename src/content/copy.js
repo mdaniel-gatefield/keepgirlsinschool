@@ -145,7 +145,8 @@ export const CARD = {
   license:
     'This is to certify that the holder of this card believes every girl deserves the opportunity to go to school, complete her education and choose her own future.',
   privacy: 'We count the cards made and keep your name and state to measure reach. Your photo never leaves your device.',
-  posterPrivacy: 'Your photo stays on your device. The background is removed right here in your browser.',
+  posterPrivacy:
+    'Your photo stays on your device: the background is removed right here in your browser. We only count posters made and the positions people run for.',
 }
 
 export const SPREAD = {
