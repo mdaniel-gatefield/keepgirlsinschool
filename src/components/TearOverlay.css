@@ -1,0 +1,29 @@
+.tear {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Oversized so the corners never show while the halves rotate open */
+.tear__half {
+  position: fixed;
+  inset: -5vh -5vw;
+  will-change: transform;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.22));
+}
+
+.tear__fibre,
+.tear__paper {
+  position: absolute;
+  inset: 0;
+}
+/* The pale core of the paper, showing along the torn edge */
+.tear__fibre {
+  background: #fdfcf8;
+}
+.tear__paper {
+  background-color: var(--paper-sheet);
+}

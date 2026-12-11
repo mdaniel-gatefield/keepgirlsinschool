@@ -1,0 +1,207 @@
+.idcard-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.idcard {
+  --bg: #351947;
+  --ink: #ff93ec;
+  --rule: rgb(255 147 236 / 0.7);
+  position: relative;
+  aspect-ratio: 1.587;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4cqw 3cqw 1.6cqw;
+  border-radius: 3.2cqw;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1.6cqw;
+  line-height: 1.35;
+  box-shadow: 0 2cqw 4cqw rgb(0 0 0 / 0.25);
+}
+.idcard--blush {
+  --bg: #ff93ec;
+  --ink: #351947;
+  --rule: rgb(53 25 71 / 0.6);
+}
+.idcard--pink {
+  --bg: #ff4384;
+  --ink: #351947;
+  --rule: rgb(53 25 71 / 0.6);
+}
+.idcard--orange {
+  --bg: #fa9300;
+  --ink: #351947;
+  --rule: rgb(53 25 71 / 0.6);
+}
+
+.idcard p {
+  margin: 0;
+}
+
+.idcard__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+}
+.idcard__stars {
+  font-family: var(--font-body);
+  font-size: 3.4cqw;
+  letter-spacing: 0.9cqw;
+  line-height: 1;
+}
+.idcard__heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.8cqw;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.idcard__party {
+  margin-top: 0.4cqw !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.4cqw;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.idcard__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 2.4cqw;
+  margin-top: 1.6cqw;
+  min-height: 0;
+}
+
+.idcard__photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0.25cqw solid var(--ink);
+  background: rgb(0 0 0 / 0.08);
+  font-size: 1.5cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 1;
+}
+.idcard__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.25);
+  mix-blend-mode: multiply;
+}
+.idcard--purple .idcard__photo img {
+  mix-blend-mode: normal;
+}
+
+/* Right column: details at the top, licence in the middle, signature at the
+   foot, spread evenly so the column is filled with no dead gap. */
+.idcard__fields {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.6cqw;
+  min-width: 0;
+}
+.idcard__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+}
+
+.idcard__field {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqw;
+  padding-bottom: 0.4cqw;
+  border-bottom: 0.18cqw dotted var(--rule);
+  font-weight: 700;
+  font-size: 1.75cqw;
+  white-space: nowrap;
+}
+.idcard__field span {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.idcard__hand {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 2.7cqw;
+  line-height: 1.25;
+}
+
+.idcard__id {
+  font-weight: 700;
+  font-size: 1.6cqw;
+  letter-spacing: 0.08em;
+}
+.idcard__id b {
+  margin-left: 0.5em;
+  padding: 0.15em 0.6em;
+  border: 0.18cqw solid var(--ink);
+}
+
+.idcard__licence-block {
+  display: grid;
+  gap: 0.6cqw;
+  text-align: center;
+}
+.idcard__license-title {
+  font-weight: 700;
+  font-size: 1.7cqw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.idcard__license {
+  font-size: 1.5cqw;
+  line-height: 1.45;
+}
+
+.idcard__sign {
+  position: relative;
+  margin-top: 5.6cqw;
+  padding-top: 0.5cqw;
+  border-top: 0.18cqw dotted var(--rule);
+  text-align: right;
+  font-weight: 700;
+  font-size: 1.4cqw;
+}
+.idcard__initials {
+  position: absolute;
+  right: 8%;
+  bottom: 100%;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 4cqw;
+  line-height: 1.1;
+  transform: rotate(-6deg);
+  transform-origin: right bottom;
+}
+
+/* Party stamp pressed over the corner of the photo, like a real ID */
+.idcard__stamp {
+  position: absolute;
+  left: 27cqw;
+  bottom: 5cqw;
+  width: 12cqw;
+  opacity: 0.55;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.idcard__foot {
+  margin-top: 1cqw;
+  text-align: center;
+}
+.idcard__foot .idcard__stars {
+  letter-spacing: 1.5cqw;
+}

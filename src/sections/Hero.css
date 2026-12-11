@@ -1,0 +1,163 @@
+.hero {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-top: clamp(88px, 11vh, 120px);
+  padding-bottom: clamp(48px, 7vh, 88px);
+  color: var(--purple);
+}
+
+.hero__emblem {
+  position: absolute;
+  top: clamp(14px, 3vw, 32px);
+  right: var(--gutter);
+  width: clamp(76px, 9vw, 132px);
+  padding: clamp(5px, 0.7vw, 9px);
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 4px 5px 0 var(--purple);
+  z-index: 2;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 3.6vh, 44px);
+  width: 100%;
+  max-width: 1440px;
+  text-align: center;
+}
+
+.hero__title {
+  margin: 0;
+  width: min(1380px, 94vw);
+}
+.hero__title img {
+  width: 100%;
+  height: auto;
+}
+
+.hero__tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+}
+/* Inter, set to break over two lines. Weight is a token so it can be
+   switched to 700 (bold) after the review on the paper background. */
+.hero__tagline p {
+  --tagline-weight: 400;
+  margin: 0;
+  flex: 0 1 25.5em; /* two lines wherever the screen is wide enough */
+  min-width: 0;
+  font-family: var(--font-body);
+  font-weight: var(--tagline-weight);
+  font-size: clamp(20px, 2.15vw, 36px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.hero__brace {
+  font-family: var(--font-hand);
+  font-size: clamp(52px, 7vw, 120px);
+  line-height: 1;
+  color: var(--pink);
+}
+
+.hero__slogan {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.1vw, 34px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 32px;
+  min-height: 72px;
+}
+.hero__actions .btn {
+  min-height: clamp(56px, 6vw, 76px);
+  padding-inline: 1.8em;
+  font-size: clamp(20px, 2vw, 30px);
+}
+/* LEAVE runs from an invisible placeholder of its starting size, so its
+   dodging and longer taunts never push ENTER around */
+.runaway-slot {
+  position: relative;
+  display: inline-flex;
+}
+.runaway-slot__ghost {
+  visibility: hidden;
+}
+.runaway {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+/* LEAVE on paper: purple outline instead of white */
+.hero .btn--ghost {
+  --fg: var(--purple);
+  --shadow: var(--purple);
+}
+
+/* Floating cut-outs around the edges */
+.hero__floater-wrap {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero__floater {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.18));
+}
+.hero__floater-wrap--f1 {
+  left: 3%;
+  top: 56%;
+  width: clamp(54px, 7vw, 110px);
+}
+.hero__floater-wrap--f2 {
+  left: 4%;
+  bottom: 12%;
+  width: clamp(90px, 12vw, 190px);
+}
+.hero__floater-wrap--f3 {
+  right: 7%;
+  top: 54%;
+  width: clamp(56px, 7.5vw, 116px);
+}
+.hero__floater-wrap--f4 {
+  right: 5%;
+  bottom: 8%;
+  width: clamp(110px, 14vw, 230px);
+}
+
+@media (max-width: 640px) {
+  .hero__tagline p {
+    font-size: 18px;
+  }
+  .hero__brace {
+    font-size: 44px;
+  }
+  .hero__floater-wrap--f1 {
+    top: 18%;
+  }
+  .hero__floater-wrap--f3 {
+    top: 17%;
+    right: 26%;
+  }
+  .hero__floater-wrap--f2,
+  .hero__floater-wrap--f4 {
+    opacity: 0.6;
+  }
+}

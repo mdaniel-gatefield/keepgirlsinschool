@@ -1,122 +1,80 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { initSmoothScroll, resetToTop, lockScroll, unlockScroll, scrollToId, ScrollTrigger } from './lib/motion'
+import { startAnalytics, track } from './lib/analytics'
+import Loader from './sections/Loader'
+import Menu from './components/Menu'
+import Hero from './sections/Hero'
+import TearOverlay from './components/TearOverlay'
+import WhyWeExist from './sections/WhyWeExist'
+import Journey from './sections/Journey'
+import Manifesto from './sections/Manifesto'
+import FlagBearers from './sections/FlagBearers'
+import CitizenCard from './sections/CitizenCard'
+import SpreadTheWord from './sections/SpreadTheWord'
+import Footer from './sections/Footer'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  // loading → hero (scroll locked) → entered (free scroll)
+  const [phase, setPhase] = useState('loading')
+  const [loaderGone, setLoaderGone] = useState(false)
+  const tearRef = useRef(null)
+  const entering = useRef(false)
+
+  useEffect(() => {
+    startAnalytics()
+    initSmoothScroll()
+    resetToTop()
+    lockScroll()
+  }, [])
+
+  // Some browsers restore the old scroll position after load; snap back to the
+  // hero as the loader lifts so the locked page never strands mid-section.
+  const reveal = useCallback(() => {
+    resetToTop()
+    setPhase('hero')
+  }, [])
+
+  const enterParty = useCallback(
+    async (fromEl, { via = 'enter', target = 'why' } = {}) => {
+      if (entering.current) return
+      entering.current = true
+      track('enter_party', { via })
+      // Jump to the target while the sheet covers the page, but keep scrolling
+      // locked until the tear has finished, so scrolling during the animation
+      // can't carry the reader past the section it reveals.
+      await tearRef.current.play(fromEl, () => {
+        scrollToId(target, { immediate: true, force: true })
+        ScrollTrigger.refresh()
+      })
+      unlockScroll()
+      setPhase('entered')
+    },
+    [],
+  )
+
+  const navigate = useCallback(
+    (id) => {
+      if (phase === 'entered' || id === 'hero') return scrollToId(id)
+      enterParty(null, { via: 'menu', target: id })
+    },
+    [phase, enterParty],
+  )
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      {!loaderGone && <Loader onReveal={reveal} onDone={() => setLoaderGone(true)} />}
+      <Menu visible={phase !== 'loading'} onNavigate={navigate} />
+      <main>
+        <Hero ready={phase !== 'loading'} entered={phase === 'entered'} onEnter={enterParty} />
+        <WhyWeExist />
+        <Journey />
+        <Manifesto />
+        <FlagBearers />
+        <CitizenCard />
+        <SpreadTheWord />
+      </main>
+      <Footer />
+      <TearOverlay ref={tearRef} />
     </>
   )
 }
-
-export default App

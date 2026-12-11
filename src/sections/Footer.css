@@ -1,0 +1,123 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  padding: clamp(48px, 6vw, 80px) var(--gutter) 32px;
+  background: var(--purple);
+  color: var(--pink-light);
+  text-align: center;
+  isolation: isolate;
+}
+
+/* Rubber stamps pressed into the corners */
+.footer__stamps {
+  position: absolute;
+  z-index: -1;
+  width: clamp(110px, 12vw, 200px);
+  pointer-events: none;
+}
+.footer__stamps img {
+  width: 100%;
+  opacity: 0.75;
+}
+.footer__stamps img + img {
+  margin-top: -40%;
+  margin-left: 30%;
+  transform: rotate(18deg);
+}
+.footer__stamps--l {
+  top: 12px;
+  left: clamp(4px, 2vw, 32px);
+  transform: rotate(-10deg);
+}
+.footer__stamps--r {
+  top: 12px;
+  right: clamp(4px, 2vw, 32px);
+  transform: scaleX(-1) rotate(-10deg);
+}
+.footer__stamps--r img {
+  transform: scaleX(-1);
+}
+.footer__stamps--r img + img {
+  transform: scaleX(-1) rotate(-18deg);
+}
+
+.footer__row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  width: 100%;
+  max-width: 1200px;
+}
+.footer__sticker {
+  width: clamp(110px, 13vw, 210px);
+  filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.25));
+}
+.footer__sticker--desk {
+  justify-self: end;
+  transform: rotate(-6deg);
+}
+.footer__sticker--school {
+  justify-self: start;
+  width: clamp(150px, 17vw, 280px);
+  transform: rotate(4deg);
+}
+
+.footer__main {
+  display: grid;
+  justify-items: center;
+  gap: clamp(18px, 2.4vw, 28px);
+}
+.footer__title {
+  width: clamp(240px, 34vw, 520px);
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__pill {
+  display: inline-block;
+  min-width: 64px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #fff6dc;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+a.footer__pill {
+  transition: transform 0.15s var(--ease-out);
+}
+a.footer__pill:hover {
+  transform: translate(-2px, -2px) rotate(-2deg);
+}
+
+.footer__disclaimer {
+  max-width: 62em;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+@media (max-width: 720px) {
+  .footer__row {
+    grid-template-columns: 1fr;
+  }
+  .footer__sticker {
+    display: none;
+  }
+}

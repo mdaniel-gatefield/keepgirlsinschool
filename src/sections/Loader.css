@@ -1,0 +1,108 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  row-gap: 2vh;
+  --road-h: clamp(130px, 23vh, 280px);
+  padding: clamp(40px, 9vh, 110px) var(--gutter) 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  isolation: isolate;
+}
+
+.loader__title {
+  align-self: start;
+  width: min(1380px, 94vw, 130vh);
+  height: auto;
+}
+
+.loader__scene {
+  position: relative;
+  align-self: stretch;
+  width: min(1500px, 100%);
+  min-height: calc(var(--road-h) + 140px);
+  /* School and bus scale with the room left between the title and the road */
+  container-type: size;
+  --school-h: min(calc(100cqh - var(--road-h) - 2vh), 25vw, 374px);
+}
+
+.loader__school {
+  position: absolute;
+  right: 0;
+  /* Sits just behind the road's far edge */
+  bottom: calc(var(--road-h) - 6px);
+  height: var(--school-h);
+  width: auto;
+}
+
+.loader__bus {
+  position: absolute;
+  z-index: 2;
+  /* Wheels in the middle of the far lane */
+  bottom: calc(var(--road-h) * 0.74);
+  /* Pulls up just short of the school's left edge (school is 1.6× as wide as tall) */
+  right: calc(var(--school-h) * 1.45);
+  width: calc(var(--school-h) * 1.28);
+}
+
+.loader__bus-body {
+  position: relative;
+}
+
+.loader__bus-img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+/* Heads sit in the first two windows of the danfo */
+.loader__head {
+  position: absolute;
+  z-index: 1;
+  bottom: 66%;
+  height: 32%;
+  width: auto;
+  transform-origin: 50% 100%;
+}
+.loader__head--1 {
+  left: 19%;
+}
+.loader__head--2 {
+  left: 44%;
+}
+
+.loader__road {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  max-width: none;
+  height: var(--road-h);
+  transform: translateX(-50%);
+}
+
+/* Phones: title centred above, scene on the road at the bottom, bus and school scaled up */
+@media (max-width: 640px) {
+  .loader {
+    --road-h: 22vh;
+    grid-template-rows: 1fr auto;
+    gap: 4vh;
+    padding-top: 10vh;
+  }
+  .loader__title {
+    align-self: end;
+    margin-bottom: 4vh;
+  }
+  .loader__scene {
+    align-self: end;
+    height: calc(30vh + var(--road-h));
+    --school-h: min(calc(100cqh - var(--road-h) - 2vh), 40vw);
+  }
+  .loader__bus {
+    right: calc(var(--school-h) * 1.15);
+  }
+}
