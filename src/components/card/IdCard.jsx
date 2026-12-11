@@ -14,7 +14,7 @@ const Stars = ({ n }) => (
  * change and it exports crisply. Sized with container query units, so it
  * looks the same at any width.
  */
-const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, photo, signature }, ref) {
+const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, photo, initials }, ref) {
   return (
     <div className="idcard-frame">
       <div className={`idcard idcard--${theme}`} ref={ref}>
@@ -55,7 +55,7 @@ const IdCard = forwardRef(function IdCard({ theme, name, state, date, gepId, pho
             </div>
 
             <div className="idcard__sign">
-              {signature && <img className="idcard__sig" src={signature} alt="" />}
+              {initials && <b className="idcard__initials">{initials}</b>}
               <span>Signature of Authorized Member</span>
             </div>
           </div>

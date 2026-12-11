@@ -1,28 +1,46 @@
-import { SOCIALS } from '../content/copy'
-import logo from '../assets/img/logo.webp'
+import { SOCIALS, DISCLAIMER } from '../content/copy'
+import title from '../assets/img/title-hero-curved.webp'
+import badgePink from '../assets/img/badge-pink.webp'
+import desk from '../assets/img/desk.webp'
+import school from '../assets/img/school.webp'
 import './Footer.css'
 
-const YEAR = new Date().getFullYear()
-
-// Simple footer; social hrefs come from content/copy.js (pending from the team).
+// Social hrefs come from content/copy.js; until the team supplies them the
+// pills show without linking anywhere.
 export default function Footer() {
-  const links = SOCIALS.filter((s) => s.href)
   return (
     <footer className="footer">
-      <img className="footer__logo" src={logo} alt="Girls’ Education Party" />
-      <p className="footer__slogan">Keep every girl in school.</p>
-      {links.length > 0 && (
-        <ul className="footer__socials">
-          {links.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="footer__small">© {YEAR} Girls’ Education Party</p>
+      <div className="footer__stamps footer__stamps--l" aria-hidden="true">
+        <img src={badgePink} alt="" />
+        <img src={badgePink} alt="" />
+      </div>
+      <div className="footer__stamps footer__stamps--r" aria-hidden="true">
+        <img src={badgePink} alt="" />
+        <img src={badgePink} alt="" />
+      </div>
+
+      <div className="footer__row">
+        <img className="footer__sticker footer__sticker--desk" src={desk} alt="" />
+        <div className="footer__main">
+          <img className="footer__title" src={title} alt="Girls’ Education Party" />
+          <ul className="footer__socials">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                {s.href ? (
+                  <a className="footer__pill" href={s.href} target="_blank" rel="noreferrer">
+                    {s.label}
+                  </a>
+                ) : (
+                  <span className="footer__pill">{s.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <img className="footer__sticker footer__sticker--school" src={school} alt="" />
+      </div>
+
+      <p className="footer__disclaimer">{DISCLAIMER}</p>
     </footer>
   )
 }

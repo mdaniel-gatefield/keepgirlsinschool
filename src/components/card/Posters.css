@@ -1,0 +1,173 @@
+/* Shareable posters. Everything is sized in container units (cqw) of the
+   frame, so the layout is identical at any size and exports crisply. The
+   poster is 10:16, a good fit for stories and status updates. */
+.poster-frame {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 10 / 16;
+  overflow: hidden;
+  border-radius: 4cqw;
+  background-color: var(--paper-sheet);
+  background-image: url('../../assets/img/bg-paper-sm.webp');
+  background-size: cover;
+  background-position: center;
+  color: var(--ink);
+  isolation: isolate;
+}
+.poster p {
+  margin: 0;
+}
+
+.poster__title {
+  position: absolute;
+  top: 5cqw;
+  left: 8cqw;
+  width: 84cqw;
+  transform: rotate(-3deg);
+  z-index: 4;
+}
+
+.poster__star {
+  position: absolute;
+  z-index: 0;
+  filter: drop-shadow(0.8cqw 1.2cqw 0 rgb(53 25 71 / 0.18));
+}
+
+.poster__badge {
+  position: absolute;
+  z-index: 3;
+  opacity: 0.92;
+}
+
+.poster__tagline {
+  position: absolute;
+  z-index: 4;
+  left: 4cqw;
+  right: 4cqw;
+  top: 134cqw;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 4.4cqw;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-shadow: 0.3cqw 0.3cqw 0 var(--pink-deep), 0.6cqw 0.6cqw 0 rgb(53 25 71 / 0.35);
+}
+.poster__url {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: 145cqw;
+  text-align: center;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2.6cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+
+/* ---------- Membership ---------- */
+
+.poster--member .poster__star {
+  top: 28cqw;
+  left: 0;
+  width: 100cqw;
+}
+.poster__card {
+  position: absolute;
+  z-index: 2;
+  top: 48cqw;
+  left: 6cqw;
+  width: 88cqw;
+  transform: rotate(-7deg);
+}
+.poster__card .idcard {
+  box-shadow: 1.2cqw 1.8cqw 0 rgb(53 25 71 / 0.35);
+}
+.poster__badge--member {
+  top: 104cqw;
+  left: 39cqw;
+  width: 22cqw;
+  transform: rotate(-12deg);
+}
+
+/* ---------- Campaign ---------- */
+
+.poster__badge--campaign {
+  top: 30cqw;
+  left: 5cqw;
+  width: 22cqw;
+  transform: rotate(-10deg);
+}
+.poster--campaign .poster__star {
+  top: 30cqw;
+  left: 4cqw;
+  width: 92cqw;
+}
+.poster__flag {
+  position: absolute;
+  z-index: 1;
+  top: 40cqw;
+  right: 1cqw;
+  height: 76cqw;
+  width: auto;
+  max-width: none;
+}
+.poster__person {
+  position: absolute;
+  z-index: 2;
+  left: 10cqw;
+  bottom: 44cqw;
+  width: 80cqw;
+  height: 76cqw;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0.6cqw 0.8cqw 0 rgb(53 25 71 / 0.25));
+}
+.poster__name {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 112cqw;
+  display: grid;
+  justify-items: center;
+  min-width: 52cqw;
+  max-width: 84cqw;
+  padding: 2.2cqw 5cqw 2.6cqw;
+  transform: translateX(-50%) rotate(-2deg);
+  background: var(--pink-light);
+  border: 0.6cqw solid var(--purple);
+  border-radius: 2.4cqw;
+  box-shadow: 1.4cqw 1.4cqw 0 var(--purple);
+  color: var(--ink);
+  text-align: center;
+}
+.poster__name-main {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 7cqw;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.poster__name-for {
+  margin-top: 0.6cqw;
+  font-family: var(--font-body);
+  font-size: 3.2cqw;
+  line-height: 1.1;
+}
+.poster__name-for b {
+  font-weight: 800;
+  text-transform: uppercase;
+}

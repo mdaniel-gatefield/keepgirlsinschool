@@ -127,14 +127,25 @@ export const FLAG_BEARERS = {
 }
 
 export const CARD = {
-  intro: 'Get your digital Citizen Card and show everyone where you stand.',
-  cta: 'Get my citizen card',
-  step1: 'First things first. What should we call you?',
-  step3: 'Look who’s officially with the party!',
+  title: 'Do it for the girls',
+  intro: [
+    'Show your support for girls’ education!',
+    'Create your personalized membership card or campaign poster and share it with your community.',
+  ],
+  member: {
+    title: 'Create your membership card',
+    body: 'Become a member of the Girls Education Party.',
+  },
+  poster: {
+    title: 'Create your campaign poster',
+    body: 'Run for a position in the Girls Education Party, and let people know what you stand for.',
+  },
+  // Suggestions for the poster's position field; people can type their own.
+  positions: ['President', 'Vice President', 'Senate', 'Governor', 'Chairwoman', 'Class Captain', 'Head Girl'],
   license:
     'This is to certify that the holder of this card believes every girl deserves the opportunity to go to school, complete her education and choose her own future.',
-  privacy:
-    'We count the cards made and keep your name and state to measure reach. Your photo and signature never leave your device.',
+  privacy: 'We count the cards made and keep your name and state to measure reach. Your photo never leaves your device.',
+  posterPrivacy: 'Your photo stays on your device. The background is removed right here in your browser.',
 }
 
 export const SPREAD = {
@@ -151,9 +162,11 @@ export const SPREAD = {
 export const SOCIALS = [
   { label: 'Instagram', href: '' },
   { label: 'X', href: '' },
-  { label: 'TikTok', href: '' },
-  { label: 'Facebook', href: '' },
 ]
+
+// Wording to be confirmed by the team.
+export const DISCLAIMER =
+  'Disclaimer: The Girls’ Education Party (GEP) is a mock political party created solely for advocacy and awareness. It is non-partisan, is not a registered political party, and is not affiliated with or endorsed by any existing political party.'
 
 export const STATES = [
   'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River',
