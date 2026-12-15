@@ -33,7 +33,7 @@
 
 .hero__title {
   margin: 0;
-  width: min(1380px, 94vw);
+  width: min(1040px, 88vw);
 }
 .hero__title img {
   width: 100%;

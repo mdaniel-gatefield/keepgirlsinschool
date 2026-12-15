@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap, prefersReducedMotion } from '../lib/motion'
-import titleHero from '../assets/img/title-hero-curved.webp'
+import titleHero from '../assets/img/hero section text.svg'
 import bus from '../assets/img/bus.webp'
 import school from '../assets/img/school.webp'
 import head1 from '../assets/img/girl1-head.webp'
@@ -44,11 +44,11 @@ export default function Loader({ onReveal, onDone }) {
         .from(q('.loader__school'), { y: 60, opacity: 0, duration: 0.6, ease: 'back.out(1.8)' }, '-=0.4')
 
       if (!reduced) {
-        // Bus drives in from off-screen to the school gate.
+        // Bus drives in from the left edge of the screen to the school gate.
         tl.fromTo(
           q('.loader__bus'),
-          { xPercent: -160 },
-          { xPercent: 0, duration: 2.4, ease: 'power2.inOut' },
+          { x: (_, el) => -((el.offsetParent?.getBoundingClientRect().left ?? 0) + el.offsetLeft + el.offsetWidth) },
+          { x: 0, duration: 2.4, ease: 'power2.inOut' },
           '-=0.2',
         )
         gsap.to(q('.loader__bus-body'), { y: -6, duration: 0.18, repeat: -1, yoyo: true, ease: 'sine.inOut' })
@@ -85,7 +85,12 @@ export default function Loader({ onReveal, onDone }) {
 
   return (
     <div className="loader paper-bg" ref={root} role="status" aria-label="Loading the Girls’ Education Party">
-      <img className="loader__title" src={titleHero} alt="" />
+      <div className="loader__title">
+        <p className="loader__kicker" aria-hidden="true">
+          WE ARE THE
+        </p>
+        <img className="loader__title-img" src={titleHero} alt="" />
+      </div>
       <div className="loader__scene">
         <img className="loader__school" src={school} alt="" />
         <div className="loader__bus">

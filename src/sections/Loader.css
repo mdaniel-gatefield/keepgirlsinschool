@@ -15,7 +15,27 @@
 
 .loader__title {
   align-self: start;
-  width: min(1380px, 94vw, 130vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.8vh, 10px);
+  width: min(1040px, 88vw, 110vh);
+}
+
+.loader__kicker {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.6vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-kerning: normal;
+  text-transform: uppercase;
+  color: #fe4384;
+}
+
+.loader__title-img {
+  width: 100%;
   height: auto;
 }
 
@@ -26,7 +46,7 @@
   min-height: calc(var(--road-h) + 140px);
   /* School and bus scale with the room left between the title and the road */
   container-type: size;
-  --school-h: min(calc(100cqh - var(--road-h) - 2vh), 25vw, 374px);
+  --school-h: calc(min(calc(100cqh - var(--road-h) - 2vh), 25vw, 374px) + 20px);
 }
 
 .loader__school {
@@ -100,7 +120,7 @@
   .loader__scene {
     align-self: end;
     height: calc(30vh + var(--road-h));
-    --school-h: min(calc(100cqh - var(--road-h) - 2vh), 40vw);
+    --school-h: calc(min(calc(100cqh - var(--road-h) - 2vh), 40vw) + 20px);
   }
   .loader__bus {
     right: calc(var(--school-h) * 1.15);
