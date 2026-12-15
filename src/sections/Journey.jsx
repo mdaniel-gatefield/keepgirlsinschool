@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion'
 import { JOURNEY } from '../content/copy'
-import { SchoolBag, Uniform, Money, GateHalf } from '../components/art/JourneyArt'
 import girl1 from '../assets/img/girl1.webp'
 import girl2 from '../assets/img/girl2.webp'
+import schoolBag from '../assets/img/school bag.png'
+import schoolUniform from '../assets/img/school uniform.png'
 import books from '../assets/img/books.webp'
+import nairaNotes from '../assets/img/naira notes.png'
 import bus from '../assets/img/bus.webp'
 import school from '../assets/img/school.webp'
 import toilet from '../assets/img/toilet.webp'
 import desk from '../assets/img/desk.webp'
+import schoolGate from '../assets/img/school gate.png'
 import flag from '../assets/img/flag.webp'
 import './Journey.css'
 
@@ -24,12 +27,12 @@ import './Journey.css'
 // Each prop: position in the field (% of the field box) and height (svh).
 const SETS = [
   [
-    { key: 'bag', x: 8, y: 62, h: 20, el: <SchoolBag label="A school bag" /> },
-    { key: 'uniform', x: 46, y: 50, h: 28, el: <Uniform label="A school uniform" /> },
+    { key: 'bag', x: 8, y: 62, h: 34, el: <img src={schoolBag} alt="A school bag" /> },
+    { key: 'uniform', x: 46, y: 50, h: 45, el: <img src={schoolUniform} alt="A school uniform" /> },
     { key: 'books', x: 72, y: 78, h: 12, el: <img src={books} alt="Exercise books" /> },
   ],
   [
-    { key: 'money', x: 30, y: 30, h: 15, el: <Money /> },
+    { key: 'money', x: 24, y: 30, h: 45, el: <img src={nairaNotes} alt="Naira notes" /> },
     { key: 'bus', x: 10, y: 74, h: 26, el: <img src={bus} alt="A yellow danfo bus" />, cls: 'j-bus' },
   ],
   [
@@ -40,18 +43,13 @@ const SETS = [
   [
     {
       key: 'gate',
-      x: 14,
+      x: -4,
       y: 50,
-      h: 44,
+      h: 70,
       cls: 'j-gate',
       el: (
         <div className="j-gate__frame" role="img" aria-label="The school gate is closed">
-          <div className="j-gate__post" />
-          <div className="j-gate__leaves">
-            <GateHalf side="left" className="j-gate-l" />
-            <GateHalf side="right" className="j-gate-r" />
-          </div>
-          <div className="j-gate__post" />
+          <img className="j-gate__img" src={schoolGate} alt="" />
           <p className="j-closed">Closed</p>
         </div>
       ),
@@ -162,9 +160,7 @@ export default function Journey() {
       tl.fromTo(q('.j-bus'), { x: '60vw' }, { x: 0, duration: reduced ? 0 : 1, ease: 'power3.out' }, '<')
     }
     if (scene === 3) {
-      tl.fromTo(q('.j-gate-l'), { xPercent: -92 }, { xPercent: 0, duration: reduced ? 0 : 0.6, ease: 'power2.out' }, '<0.2')
-        .fromTo(q('.j-gate-r'), { xPercent: 92 }, { xPercent: 0, duration: reduced ? 0 : 0.6, ease: 'power2.out' }, '<')
-        .fromTo(q('.j-closed'), { y: -80, rotation: 0, autoAlpha: 0 }, { y: 0, rotation: -8, autoAlpha: 1, duration: reduced ? 0 : 0.5, ease: 'bounce.out' }, '-=0.1')
+      tl.fromTo(q('.j-closed'), { y: -80, rotation: 0, autoAlpha: 0 }, { y: 0, rotation: -8, autoAlpha: 1, duration: reduced ? 0 : 0.5, ease: 'bounce.out' }, '<0.2')
     }
     if (scene === 0 && prev > 0 && !reduced) {
       tl.fromTo(q('.journey__girls'), { y: 0 }, { y: -24, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, 0)

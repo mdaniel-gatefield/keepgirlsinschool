@@ -111,6 +111,11 @@
   align-items: flex-end;
   height: 100%;
 }
+.j-gate__img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
 .j-gate__post {
   width: 3svh;
   height: 100%;
