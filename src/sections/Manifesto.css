@@ -56,20 +56,24 @@
 .commitment-wrap {
   transform: rotate(var(--tilt));
 }
+/* Lowered with `top` rather than a margin, so it keeps the same height as
+   the other two cards. */
 .commitment-wrap:nth-child(2) {
-  margin-top: clamp(0px, 4vw, 60px);
+  position: relative;
+  top: clamp(0px, 4vw, 60px);
 }
 
-/* Every card is the same square. Text sizes follow the card's width (cqi),
+/* The cards are as tall as their text, and the grid stretches all three to
+   the tallest, so they always match. Text sizes follow the card's width (cqi),
    so each line from the copy fits on one line and the breaks stay as written. */
 .commitment {
   container-type: inline-size;
-  aspect-ratio: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 1.2em;
-  padding: 9% 8%; /* % of the card's width, so it scales with the square */
+  padding: 6% 8%; /* % of the card's width, so it scales with the card */
   background: var(--pink);
   color: var(--ink);
   border-radius: 22px;
@@ -101,6 +105,6 @@
     max-width: 520px;
   }
   .commitment-wrap:nth-child(2) {
-    margin-top: 0;
+    top: 0;
   }
 }

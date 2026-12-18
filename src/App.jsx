@@ -8,7 +8,6 @@ import TearOverlay from './components/TearOverlay'
 import WhyWeExist from './sections/WhyWeExist'
 import Journey from './sections/Journey'
 import Manifesto from './sections/Manifesto'
-import FlagBearers from './sections/FlagBearers'
 import CitizenCard from './sections/CitizenCard'
 import SpreadTheWord from './sections/SpreadTheWord'
 import Footer from './sections/Footer'
@@ -69,7 +68,6 @@ export default function App() {
         <WhyWeExist />
         <Journey />
         <Manifesto />
-        <FlagBearers />
         <CitizenCard />
         <SpreadTheWord />
       </main>

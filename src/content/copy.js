@@ -5,7 +5,6 @@ export const NAV = [
   { id: 'why', label: 'Why we exist' },
   { id: 'journey', label: 'The journey' },
   { id: 'manifesto', label: 'Manifesto' },
-  { id: 'flag-bearers', label: 'Flag bearers' },
   { id: 'citizen-card', label: 'Get your card' },
 ]
 
@@ -100,14 +99,6 @@ export const MANIFESTO = {
       body: ['Marriage is not a substitute for', 'education.'],
     },
   ],
-}
-
-// Flag bearers: content coming from the team. Leave `people` empty to show
-// the "coming soon" placeholders.
-export const FLAG_BEARERS = {
-  title: 'G.E.P Flag Bearers',
-  people: [],
-  placeholders: ['President', 'Senate', 'Chairwoman'],
 }
 
 export const CARD = {
