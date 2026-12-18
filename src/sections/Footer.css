@@ -121,3 +121,20 @@ a.footer__pill:hover {
     display: none;
   }
 }
+
+/* Phones: smaller corner badges and smaller text */
+@media (max-width: 640px) {
+  .footer__stamps {
+    width: 64px;
+  }
+  .footer__title {
+    width: 176px;
+  }
+  .footer__pill {
+    padding: 7px 16px;
+    font-size: 13px;
+  }
+  .footer__disclaimer {
+    font-size: 10px;
+  }
+}

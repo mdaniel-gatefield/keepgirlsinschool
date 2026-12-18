@@ -18,7 +18,9 @@
 }
 .manifesto__title .manifesto__books {
   position: absolute;
-  top: 52%;
+  /* Below the first line of the title so its letters show, but above the
+     "Our manifesto" label */
+  top: 62%;
   width: clamp(64px, 10vw, 150px);
   filter: drop-shadow(4px 6px 0 rgb(53 25 71 / 0.35));
 }
@@ -99,6 +101,15 @@
   line-height: 1.45;
 }
 
+/* A sticker slapped on the page below the cards */
+.manifesto__sticker {
+  width: clamp(160px, 16vw, 250px);
+  /* clears the lowered middle card, which doesn't take up space below it */
+  margin-top: calc(clamp(0px, 4vw, 60px) + clamp(12px, 2vw, 28px));
+  transform: rotate(-6deg);
+  filter: drop-shadow(4px 6px 0 rgb(53 25 71 / 0.25));
+}
+
 @media (max-width: 900px) {
   .manifesto__cards {
     grid-template-columns: 1fr;
@@ -106,5 +117,17 @@
   }
   .commitment-wrap:nth-child(2) {
     top: 0;
+  }
+  .manifesto__sticker {
+    margin-top: 12px;
+  }
+}
+
+/* Phones: smaller cards with more room at the screen edges. The text scales
+   with the card, and equal rows keep all three the same size. */
+@media (max-width: 640px) {
+  .manifesto__cards {
+    grid-auto-rows: 1fr;
+    padding-inline: 22px;
   }
 }

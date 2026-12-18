@@ -5,7 +5,7 @@ import { gsap, scrollToId } from '../lib/motion'
 import { recordCard, recordPoster, shareUrl, track } from '../lib/analytics'
 import { cutOut } from '../lib/cutout'
 import { CARD, STATES } from '../content/copy'
-import { CARD_THEMES } from '../content/cardThemes'
+import { CARD_THEMES, FORMATS } from '../content/cardThemes'
 import { MemberPoster, CampaignPoster } from '../components/card/Posters'
 import PositionPicker from '../components/card/PositionPicker'
 import flag from '../assets/img/flag.webp'
@@ -178,7 +178,25 @@ function FormHead({ copy, onBack }) {
   )
 }
 
+/** Post (feed) or Story: each has its own artwork. The form keeps its values. */
+function FormatPicker({ name, value, onChange }) {
+  return (
+    <fieldset className="cc__fieldset cc__formats">
+      <legend className="cc__label">Format</legend>
+      <div className="cc__format-options">
+        {FORMATS.map((f) => (
+          <label key={f.id} className="cc__format">
+            <input type="radio" name={name} value={f.id} checked={value === f.id} onChange={() => onChange(f.id)} />
+            <span>{f.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
 function MemberBuilder({ onBack }) {
+  const [format, setFormat] = useState('post')
   const poster = useRef(null)
   const [gepId] = useState(newId)
   const [d, setD] = useState({ photo: null, name: '', state: '', date: isoToday(), initials: '', theme: 'purple' })
@@ -186,7 +204,7 @@ function MemberBuilder({ onBack }) {
   const theme = CARD_THEMES.find((t) => t.id === d.theme)
   const ex = usePosterExport(poster, {
     kind: 'card',
-    fileName: () => `gep-membership-card-${gepId}.png`,
+    fileName: () => `gep-membership-card-${gepId}-${format}.png`,
     onFirst: (action) =>
       recordCard({
         firstAction: action,
@@ -201,30 +219,9 @@ function MemberBuilder({ onBack }) {
 
   return (
     <div className="cc__builder">
-      <Preview
-        frame="var(--pink)"
-        busy={ex.busy}
-        note={ex.note}
-        nameId="cc-name"
-        onSave={ex.save}
-        onShare={() => ex.share('I just joined the Girls’ Education Party. Keep every girl in school! Get your card:')}
-      >
-        <MemberPoster
-          ref={poster}
-          theme={d.theme}
-          card={{
-            name: d.name.trim(),
-            state: d.state || 'Nigeria',
-            date: formatDate(d.date),
-            gepId,
-            photo: d.photo,
-            initials: d.initials.trim(),
-          }}
-        />
-      </Preview>
-
       <form className="cc__form" onSubmit={(e) => e.preventDefault()}>
         <FormHead copy={CARD.member} onBack={onBack} />
+        <FormatPicker name="member-format" value={format} onChange={setFormat} />
 
         <UploadBox id="cc-member-photo" photo={d.photo} onFile={async (f) => {
             track('card_photo_upload')
@@ -296,11 +293,35 @@ function MemberBuilder({ onBack }) {
 
         <p className="cc__privacy">{CARD.privacy}</p>
       </form>
+
+      <Preview
+        frame="var(--pink)"
+        busy={ex.busy}
+        note={ex.note}
+        nameId="cc-name"
+        onSave={ex.save}
+        onShare={() => ex.share('I just joined the Girls’ Education Party. Keep every girl in school! Get your card:')}
+      >
+        <MemberPoster
+          ref={poster}
+          theme={d.theme}
+          format={format}
+          card={{
+            name: d.name.trim(),
+            state: d.state || 'Nigeria',
+            date: formatDate(d.date),
+            gepId,
+            photo: d.photo,
+            initials: d.initials.trim(),
+          }}
+        />
+      </Preview>
     </div>
   )
 }
 
 function PosterBuilder({ onBack }) {
+  const [format, setFormat] = useState('post')
   const poster = useRef(null)
   const [name, setName] = useState('')
   const [position, setPosition] = useState('')
@@ -312,7 +333,7 @@ function PosterBuilder({ onBack }) {
   const photoInUse = useOriginal || status === 'failed' ? original : cutout
   const ex = usePosterExport(poster, {
     kind: 'poster',
-    fileName: () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}.png`,
+    fileName: () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}-${format}.png`,
     onFirst: (action) =>
       recordPoster({
         firstAction: action,
@@ -356,19 +377,9 @@ function PosterBuilder({ onBack }) {
 
   return (
     <div className="cc__builder">
-      <Preview
-        frame="var(--orange)"
-        busy={ex.busy || status === 'working'}
-        note={ex.note}
-        nameId="cc-poster-name"
-        onSave={ex.save}
-        onShare={() => ex.share('I’m running with the Girls’ Education Party. Keep every girl in school! Make yours:')}
-      >
-        <CampaignPoster ref={poster} name={name.trim()} position={position.trim()} photo={photo} />
-      </Preview>
-
       <form className="cc__form" onSubmit={(e) => e.preventDefault()}>
         <FormHead copy={CARD.poster} onBack={onBack} />
+        <FormatPicker name="poster-format" value={format} onChange={setFormat} />
 
         <UploadBox id="cc-poster-photo" photo={original} status={uploadStatus} onFile={onFile} onRemove={remove} />
         {status === 'failed' && (
@@ -410,6 +421,17 @@ function PosterBuilder({ onBack }) {
 
         <p className="cc__privacy">{CARD.posterPrivacy}</p>
       </form>
+
+      <Preview
+        frame="var(--orange)"
+        busy={ex.busy || status === 'working'}
+        note={ex.note}
+        nameId="cc-poster-name"
+        onSave={ex.save}
+        onShare={() => ex.share('I’m running with the Girls’ Education Party. Keep every girl in school! Make yours:')}
+      >
+        <CampaignPoster ref={poster} format={format} name={name.trim()} position={position.trim()} photo={photo} />
+      </Preview>
     </div>
   )
 }

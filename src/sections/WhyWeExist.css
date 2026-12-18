@@ -114,3 +114,19 @@
     opacity: 0;
   }
 }
+
+/* Phones: a smaller card with more room between it and the screen edges, and
+   no full-screen height, so it's a shorter scroll from the hero to the journey */
+@media (max-width: 640px) {
+  .why {
+    min-height: auto;
+    padding-block: 72px;
+  }
+  .why__card-wrap {
+    padding-inline: 14px;
+  }
+  .why__body {
+    padding: 24px 18px 20px;
+    font-size: 15px;
+  }
+}

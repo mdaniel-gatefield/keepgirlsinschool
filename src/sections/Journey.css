@@ -285,3 +285,40 @@
     font-size: 15px;
   }
 }
+
+/* Phones: every picture on the stage 10px shorter (the girls, bus and gate
+   38px), and smaller cards with more room between them and the screen edges */
+@media (max-width: 640px) {
+  .journey {
+    --shrink: 10px;
+  }
+  .journey__girls {
+    height: calc(36svh - 38px);
+  }
+  .j-bus,
+  .j-gate {
+    --shrink: 38px;
+  }
+  .j-item {
+    height: calc(var(--h) * var(--scale) - var(--shrink));
+    margin-top: calc((var(--h) * var(--scale) - var(--shrink)) * -0.5);
+  }
+  .j-star {
+    font-size: calc(var(--h) * var(--scale) - var(--shrink));
+  }
+  .j-step,
+  .j-step:first-child {
+    padding-inline: 44px;
+  }
+  /* A slightly shorter scroll between scenes */
+  .j-step {
+    min-height: 100svh;
+  }
+  .j-step:last-child {
+    min-height: 110svh;
+  }
+  .j-card {
+    padding: 12px;
+    font-size: 12px;
+  }
+}

@@ -4,6 +4,7 @@ import { gsap, prefersReducedMotion } from '../lib/motion'
 import { MANIFESTO } from '../content/copy'
 import books from '../assets/img/books.webp'
 import titleManifesto from '../assets/img/title-manifesto.webp'
+import stickerFunds from '../assets/img/stickers/girls-just-want-funds.svg'
 import './Manifesto.css'
 
 const TILTS = [-3, 2, -1.5]
@@ -89,6 +90,8 @@ export default function Manifesto() {
           </li>
         ))}
       </ol>
+
+      <img className="manifesto__sticker" src={stickerFunds} alt="Girls just want funds to learn" />
     </section>
   )
 }
