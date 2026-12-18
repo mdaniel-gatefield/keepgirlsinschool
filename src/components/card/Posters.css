@@ -1,142 +1,105 @@
-/* Shareable posters. Everything is sized in container units (cqw) of the
-   frame, so the layout is identical at any size and exports crisply. The
-   poster is 10:16, a good fit for stories and status updates. */
+/* Shareable posters built on the designer's original artwork. Everything on
+   top of it is sized in container units (cqw) of the frame, so the layout is
+   identical at any size and the export matches the preview. */
 .poster-frame {
   container-type: inline-size;
   width: 100%;
 }
-
 .poster {
   position: relative;
-  aspect-ratio: 10 / 16;
   overflow: hidden;
-  border-radius: 4cqw;
-  background-color: var(--paper-sheet);
-  background-image: url('../../assets/img/bg-paper-sm.webp');
-  background-size: cover;
-  background-position: center;
   color: var(--ink);
   isolation: isolate;
 }
-.poster p {
-  margin: 0;
-}
-
-.poster__title {
+.poster__art {
   position: absolute;
-  top: 5cqw;
-  left: 8cqw;
-  width: 84cqw;
-  transform: rotate(-3deg);
-  z-index: 4;
-}
-
-.poster__star {
-  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
-  filter: drop-shadow(0.8cqw 1.2cqw 0 rgb(53 25 71 / 0.18));
 }
 
-.poster__badge {
-  position: absolute;
-  z-index: 3;
-  opacity: 0.92;
-}
+/* ---------- Membership: the original ID card, centred on the star ---------- */
 
-.poster__tagline {
-  position: absolute;
-  z-index: 4;
-  left: 4cqw;
-  right: 4cqw;
-  top: 134cqw;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 4.4cqw;
-  line-height: 1;
-  white-space: nowrap;
-  text-transform: uppercase;
-  color: var(--pink);
-  text-shadow: 0.3cqw 0.3cqw 0 var(--pink-deep), 0.6cqw 0.6cqw 0 rgb(53 25 71 / 0.35);
-}
-.poster__url {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  right: 0;
-  top: 145cqw;
-  text-align: center;
-  font-family: var(--font-body);
-  font-weight: 800;
-  font-size: 2.6cqw;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--purple);
-}
-
-/* ---------- Membership ---------- */
-
-.poster--member .poster__star {
-  top: 28cqw;
-  left: 0;
-  width: 100cqw;
-}
 .poster__card {
+  --w: 80cqw;
   position: absolute;
   z-index: 2;
-  top: 48cqw;
-  left: 6cqw;
-  width: 88cqw;
-  transform: rotate(-7deg);
+  top: 44cqw;
+  left: calc(48.2cqw - var(--w) / 2);
+  width: var(--w);
+  aspect-ratio: 1013.28 / 638.4;
+  container-type: inline-size;
+  transform: rotate(-5deg);
+  filter: drop-shadow(1.2cqw 1.8cqw 0 rgb(53 25 71 / 0.35));
 }
-.poster__card .idcard {
-  box-shadow: 1.2cqw 1.8cqw 0 rgb(53 25 71 / 0.35);
+.poster--member.poster--story .poster__card {
+  --w: 88cqw;
+  top: 60cqw;
+  left: calc(50cqw - var(--w) / 2);
 }
-.poster__badge--member {
-  top: 104cqw;
-  left: 39cqw;
-  width: 22cqw;
-  transform: rotate(-12deg);
-}
-
-/* ---------- Campaign ---------- */
-
-.poster__badge--campaign {
-  top: 30cqw;
-  left: 5cqw;
-  width: 22cqw;
-  transform: rotate(-10deg);
-}
-.poster--campaign .poster__star {
-  top: 30cqw;
-  left: 4cqw;
-  width: 92cqw;
-}
-.poster__flag {
+.poster__card-art {
   position: absolute;
-  z-index: 1;
-  top: 40cqw;
-  right: 1cqw;
-  height: 76cqw;
-  width: auto;
-  max-width: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
+/* Photo box of the artwork: x 51.32, y 120.98, 357.79 x 422.19 of 1013.28 x 638.4 */
+.poster__card-photo {
+  position: absolute;
+  left: 5.065%;
+  top: 18.95%;
+  width: 35.31%;
+  height: 66.13%;
+  object-fit: cover;
+}
+/* Values sit on the dotted lines of the artwork */
+.poster__card-value {
+  position: absolute;
+  /* Long values are cut off at the side only, so Rock Salt's tall
+     strokes are never clipped at the top */
+  overflow-x: clip;
+  overflow-y: visible;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-hand); /* Rock Salt, handwritten */
+  font-weight: 400;
+  font-size: 2.1cqw;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.poster__card-value--name { left: 54.5%; width: 40.5%; bottom: calc(100% - 25.12% + 0.5%); }
+.poster__card-value--place { left: 59.9%; width: 35.2%; bottom: calc(100% - 30.7% + 0.5%); }
+.poster__card-value--date { left: 59.9%; width: 35.2%; bottom: calc(100% - 36.28% + 0.5%); }
+.poster__card-value--initials { left: 43.7%; width: 52.1%; bottom: calc(100% - 77.11% + 0.8%); text-align: center; font-size: 3.2cqw; }
+
+/* ---------- Campaign: the cut-out on the star, name and seat below ---------- */
+
 .poster__person {
   position: absolute;
   z-index: 2;
-  left: 10cqw;
-  bottom: 44cqw;
-  width: 80cqw;
-  height: 76cqw;
+  left: 19cqw; /* centred: (100 - 62) / 2 */
+  top: 33cqw;
+  width: 62cqw;
+  height: 72cqw;
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0.6cqw 0.8cqw 0 rgb(53 25 71 / 0.25));
+}
+.poster--campaign.poster--story .poster__person {
+  top: 62cqw;
+  height: 78cqw;
+}
+.poster--campaign .poster__name {
+  top: 98cqw;
+}
+.poster--campaign.poster--story .poster__name {
+  top: 136cqw;
 }
 .poster__name {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: 112cqw;
   display: grid;
   justify-items: center;
   min-width: 52cqw;

@@ -18,7 +18,9 @@
 }
 .manifesto__title .manifesto__books {
   position: absolute;
-  top: 52%;
+  /* Below the first line of the title so its letters show, but above the
+     "Our manifesto" label */
+  top: 62%;
   width: clamp(64px, 10vw, 150px);
   filter: drop-shadow(4px 6px 0 rgb(53 25 71 / 0.35));
 }
@@ -56,63 +58,56 @@
 .commitment-wrap {
   transform: rotate(var(--tilt));
 }
+/* Lowered with `top` rather than a margin, so it keeps the same height as
+   the other two cards. */
 .commitment-wrap:nth-child(2) {
-  margin-top: clamp(0px, 4vw, 60px);
+  position: relative;
+  top: clamp(0px, 4vw, 60px);
 }
 
+/* The cards are as tall as their text, and the grid stretches all three to
+   the tallest, so they always match. Text sizes follow the card's width (cqi),
+   so each line from the copy fits on one line and the breaks stay as written. */
 .commitment {
+  container-type: inline-size;
   height: 100%;
-  padding: clamp(22px, 2.4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2em;
+  padding: 6% 8%; /* % of the card's width, so it scales with the card */
   background: var(--pink);
   color: var(--ink);
   border-radius: 22px;
   box-shadow: 12px 12px 0 var(--purple);
   transform-style: preserve-3d;
-  font-size: clamp(15px, 1.1vw, 17px);
 }
-.commitment p {
-  margin: 0 0 0.8em;
-}
-.commitment__n {
-  display: inline-block;
-  padding: 0.2em 0.6em;
-  background: var(--purple);
-  color: var(--paper);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.85em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.commitment__title,
+.commitment__body {
+  margin: 0;
+  white-space: nowrap;
 }
 .commitment__title {
-  margin: 0.4em 0 0.5em;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(26px, 2.4vw, 38px);
-  line-height: 0.95;
-  text-transform: uppercase;
-  color: var(--purple);
-  text-wrap: balance;
-}
-.commitment__lead {
-  font-weight: 800;
-}
-.commitment__ask {
-  padding-top: 0.8em;
-  border-top: 2px dashed var(--purple);
-  font-family: var(--font-hand);
-  font-size: 0.9em;
-  line-height: 1.7;
+  font-size: 8cqi;
+  line-height: 1;
   color: var(--purple);
 }
-.commitment__ask span {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.85em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
+.commitment__body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 5cqi;
+  line-height: 1.45;
+}
+
+/* A sticker slapped on the page below the cards */
+.manifesto__sticker {
+  width: clamp(160px, 16vw, 250px);
+  /* clears the lowered middle card, which doesn't take up space below it */
+  margin-top: calc(clamp(0px, 4vw, 60px) + clamp(12px, 2vw, 28px));
+  transform: rotate(-6deg);
+  filter: drop-shadow(4px 6px 0 rgb(53 25 71 / 0.25));
 }
 
 @media (max-width: 900px) {
@@ -121,6 +116,18 @@
     max-width: 520px;
   }
   .commitment-wrap:nth-child(2) {
-    margin-top: 0;
+    top: 0;
+  }
+  .manifesto__sticker {
+    margin-top: 12px;
+  }
+}
+
+/* Phones: smaller cards with more room at the screen edges. The text scales
+   with the card, and equal rows keep all three the same size. */
+@media (max-width: 640px) {
+  .manifesto__cards {
+    grid-auto-rows: 1fr;
+    padding-inline: 22px;
   }
 }

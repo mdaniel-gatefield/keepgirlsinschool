@@ -11,11 +11,8 @@
   position: absolute;
   top: clamp(14px, 3vw, 32px);
   right: var(--gutter);
+  /* Just the pin, as wide as the cream circle it replaced */
   width: clamp(76px, 9vw, 132px);
-  padding: clamp(5px, 0.7vw, 9px);
-  border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 4px 5px 0 var(--purple);
   z-index: 2;
 }
 
@@ -124,7 +121,7 @@
 .hero__floater-wrap--f1 {
   left: 3%;
   top: 56%;
-  width: clamp(54px, 7vw, 110px);
+  width: clamp(110px, 12vw, 200px);
 }
 .hero__floater-wrap--f2 {
   left: 4%;
@@ -132,9 +129,9 @@
   width: clamp(90px, 12vw, 190px);
 }
 .hero__floater-wrap--f3 {
-  right: 7%;
+  right: 5%;
   top: 54%;
-  width: clamp(56px, 7.5vw, 116px);
+  width: clamp(120px, 13vw, 220px);
 }
 .hero__floater-wrap--f4 {
   right: 5%;
@@ -143,18 +140,35 @@
 }
 
 @media (max-width: 640px) {
+  .hero__title {
+    width: 82vw;
+  }
   .hero__tagline p {
-    font-size: 18px;
+    font-size: 16px;
   }
   .hero__brace {
-    font-size: 44px;
+    font-size: 38px;
+  }
+  .hero__slogan {
+    font-size: 17px;
+  }
+  .hero__actions {
+    min-height: 48px;
+    gap: 14px 24px;
+  }
+  .hero__actions .btn {
+    min-height: 48px;
+    padding: 0.5em 1.4em;
+    font-size: 17px;
   }
   .hero__floater-wrap--f1 {
-    top: 18%;
+    top: 15%;
+    width: 120px;
   }
   .hero__floater-wrap--f3 {
-    top: 17%;
-    right: 26%;
+    top: 18%;
+    right: 4%;
+    width: 132px;
   }
   .hero__floater-wrap--f2,
   .hero__floater-wrap--f4 {

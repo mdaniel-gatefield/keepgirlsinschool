@@ -159,6 +159,9 @@
    membership card, orange (the section colour, so it reads as frameless) for
    the campaign poster. */
 .cc__preview-col {
+  /* The form comes first in the page (for keyboards and screen readers);
+     on larger screens the preview is still shown first, on the left. */
+  order: -1;
   position: sticky;
   top: 90px;
   display: grid;
@@ -419,6 +422,44 @@ select.cc__input {
   border-radius: 50%;
   border: 2px solid rgb(53 25 71 / 0.25);
 }
+/* Post / Story: two small pills, in the same purple-on-cream as the form */
+.cc__formats {
+  margin-bottom: 4px;
+}
+.cc__format-options {
+  clear: both; /* start below the floated "Format" label, inside the panel */
+  display: flex;
+  gap: 8px;
+}
+.cc__format {
+  position: relative;
+  cursor: pointer;
+}
+.cc__format input {
+  position: absolute;
+  opacity: 0;
+}
+.cc__format span {
+  display: inline-block;
+  min-width: 76px;
+  padding: 8px 16px;
+  border: 2px solid var(--purple);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.cc__format input:checked + span {
+  background: var(--purple);
+  color: var(--cream);
+}
+.cc__format input:focus-visible + span {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
 .cc__swatch-name {
   font-family: var(--font-body);
   font-weight: 600;
@@ -443,5 +484,18 @@ select.cc__input {
   .cc__preview-col {
     position: relative;
     top: 0;
+  }
+}
+
+/* Phones: the form (Back, the title and the fields) comes before the preview,
+   so people fill it in, then see and save the result. Back in Inter, larger. */
+@media (max-width: 640px) {
+  .cc__preview-col {
+    order: 0;
+  }
+  .cc__back {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
   }
 }

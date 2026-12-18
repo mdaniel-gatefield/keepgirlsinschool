@@ -5,7 +5,6 @@ export const NAV = [
   { id: 'why', label: 'Why we exist' },
   { id: 'journey', label: 'The journey' },
   { id: 'manifesto', label: 'Manifesto' },
-  { id: 'flag-bearers', label: 'Flag bearers' },
   { id: 'citizen-card', label: 'Get your card' },
 ]
 
@@ -45,9 +44,7 @@ export const KEEP_GIRLS = [
 export const WHY = {
   headline: 'Every day, girls across Nigeria are being left out of the classroom.',
   body: [
-    'Not because they don’t want to learn. Not because they don’t have dreams for themselves.',
-    'But because poverty, insecurity, school-related costs and inadequate facilities make getting an education harder than it should be.',
-    'And while girls are ready to learn, too many schools lack the funding, facilities and support to help them stay.',
+    'We believe every girl deserves 12 years of education and the freedom to choose her future. That’s why we’re calling for better-funded schools, stronger education policies and a national budget that puts girls’ education first. Keeping girls in school is non-negotiable.',
   ],
 }
 
@@ -55,75 +52,53 @@ export const JOURNEY = {
   title: 'Let’s get Hauwa and Jennifer to school',
   scenes: [
     {
-      kicker: 'Scene 01',
-      heading: 'Meet Hauwa and Jennifer.',
-      body: ['Two girls. Two futures. One thing in common: they want to go to school.'],
-    },
-    {
-      kicker: 'Scene 02',
-      heading: 'First up: getting to school.',
       body: [
-        'Transport costs money. So does getting the books, uniforms and supplies they need.',
-        'When money is tight, getting to school every day can become a difficult choice.',
-      ],
-      question: 'Can they afford the journey today?',
-    },
-    {
-      kicker: 'Scene 03',
-      heading: 'A classroom needs more than a roof and a blackboard.',
-      body: [
-        'Girls need safe learning environments, proper toilets, learning materials and the support to stay in school.',
+        'Meet Hauwa and Jennifer.',
+        'They have dreams and ambitions, and like many girls their age, they want to go to school.',
       ],
     },
     {
-      kicker: 'Scene 04',
-      heading: 'The road gets harder.',
       body: [
-        'Poverty, insecurity, family circumstances and gaps in education policies can push girls out of school.',
-        'For girls who are married, pregnant or parenting, the opportunity to return to school may be even harder to access.',
+        'They need to get to school, but getting there isn’t free. They have to pay for transport, buy books, and get uniforms, and when money is tight, school can become difficult to afford.',
       ],
     },
     {
-      kicker: 'Scene 05',
-      heading: 'Open the way.',
       body: [
-        'Girls need schools that are accessible, properly funded and safe. They need policies that make it possible to return to school. And they need a government that listens.',
+        'They’ve made it to school. Now what?',
+        'A classroom needs more than four walls and a blackboard. Girls need safe classrooms, working toilets, learning materials and teachers who can support them.',
+      ],
+    },
+    {
+      body: [
+        'Poverty, insecurity and family circumstances can interrupt a girl’s education.',
+        'For some girls, marriage or motherhood becomes the next alternative.',
+      ],
+    },
+    {
+      body: [
+        'Hauwa and Jennifer deserve the chance to learn. And so does every other Nigerian girl.',
+        'That means properly funded schools, safe learning environments and national policies that ensure education for Nigerian girls is a priority.',
       ],
     },
   ],
 }
 
+// Each array item is one line: the cards break lines exactly where these do.
 export const MANIFESTO = {
   commitments: [
     {
-      n: '01',
-      title: 'Girls just want to have funds to learn',
-      lead: 'You can’t ask girls to stay in school without funding the things that help them stay.',
-      body: 'Girls need safe schools, proper sanitation, learning materials and support with the costs of education.',
-      ask: 'Increased, gender-responsive education funding that addresses the barriers girls face.',
+      title: ['GIRLS SHOULD HAVE FUNDS', 'TO LEARN'],
+      body: ['Invest in girls’ education to grow', 'Nigeria’s economy.'],
     },
     {
-      n: '02',
-      title: 'Every girl deserves to finish school',
-      lead: 'Marriage should not be a substitute for education.',
-      body: 'Married, pregnant and parenting girls deserve the opportunity to return to school, continue learning and complete their education.',
+      title: ['MAKE GIRLS’ EDUCATION A', 'NATIONAL PRIORITY'],
+      body: ['Prioritize girls’ education in Nigeria’s', 'national budget.'],
     },
     {
-      n: '03',
-      title: 'Give girls a seat.',
-      lead: 'Nothing about girls without girls.',
-      body: 'Girls know what stands in the way of their education. They deserve to be part of the decisions that shape it.',
-      ask: 'Meaningful participation for girls in education policies, plans and budgets.',
+      title: ['EVERY GIRL DESERVES TO', 'FINISH SCHOOL'],
+      body: ['Marriage is not a substitute for', 'education.'],
     },
   ],
-}
-
-// Flag bearers: content coming from the team. Leave `people` empty to show
-// the "coming soon" placeholders.
-export const FLAG_BEARERS = {
-  title: 'G.E.P Flag Bearers',
-  people: [],
-  placeholders: ['President', 'Senate', 'Chairwoman'],
 }
 
 export const CARD = {

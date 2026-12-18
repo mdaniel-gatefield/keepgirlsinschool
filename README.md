@@ -9,7 +9,7 @@ npm run dev
 
 ## Where things live
 
-- `src/content/copy.js`: all copy (from the creative brief), translations, flag bearers, footer socials
+- `src/content/copy.js`: all copy (from the creative brief), translations, footer socials
 - `src/sections/`: one file per section, in page order (`App.jsx`)
 - `src/components/art/JourneyArt.jsx`: SVG props for the Hauwa & Jennifer journey
 - `src/components/card/`: the citizen card (HTML/CSS, exported to PNG with html-to-image)
@@ -24,6 +24,5 @@ The site only ever inserts rows. Photos and signatures stay in the visitor’s b
 
 ## Pending content
 
-- Flag bearers: fill `FLAG_BEARERS.people` with `{ name, role, photo, quote }`.
 - Footer socials: add `href`s to `SOCIALS`.
 - Yoruba, Hausa and Igbo translations in `KEEP_GIRLS` need review.

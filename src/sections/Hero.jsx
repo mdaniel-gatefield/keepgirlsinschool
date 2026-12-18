@@ -4,17 +4,17 @@ import { gsap, prefersReducedMotion, scrollToId } from '../lib/motion'
 import { HERO } from '../content/copy'
 import RunawayButton from '../components/RunawayButton'
 import titleHero from '../assets/img/hero section text.svg'
-import logo from '../assets/img/logo.webp'
-import head1 from '../assets/img/girl1-head.webp'
-import head2 from '../assets/img/girl2-head.webp'
+import logo from '../assets/img/logo-badge.png'
+import stickerKeepGirls from '../assets/img/stickers/keep-girls-in-school.svg'
+import stickerAnything from '../assets/img/stickers/anything-for-the-girls.svg'
 import books from '../assets/img/books.webp'
 import bookPile from '../assets/img/book-pile.webp'
 import './Hero.css'
 
 const FLOATERS = [
-  { src: head1, cls: 'f1', depth: 30 },
+  { src: stickerKeepGirls, cls: 'f1', depth: 30 },
   { src: books, cls: 'f2', depth: 18 },
-  { src: head2, cls: 'f3', depth: 26 },
+  { src: stickerAnything, cls: 'f3', depth: 26 },
   { src: bookPile, cls: 'f4', depth: 14 },
 ]
 
