@@ -11,11 +11,8 @@
   position: absolute;
   top: clamp(14px, 3vw, 32px);
   right: var(--gutter);
+  /* Just the pin, as wide as the cream circle it replaced */
   width: clamp(76px, 9vw, 132px);
-  padding: clamp(5px, 0.7vw, 9px);
-  border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 4px 5px 0 var(--purple);
   z-index: 2;
 }
 

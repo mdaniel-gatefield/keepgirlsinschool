@@ -8,6 +8,15 @@ import './Manifesto.css'
 
 const TILTS = [-3, 2, -1.5]
 
+// Text with a line break after each item but the last
+const Lines = ({ lines }) =>
+  lines.map((line, k) => (
+    <span key={k}>
+      {line}
+      {k < lines.length - 1 && <br />}
+    </span>
+  ))
+
 export default function Manifesto() {
   const root = useRef(null)
 
@@ -68,18 +77,14 @@ export default function Manifesto() {
 
       <ol className="manifesto__cards">
         {MANIFESTO.commitments.map((c, i) => (
-          <li key={c.n} className="commitment-wrap" style={{ '--tilt': `${TILTS[i]}deg` }}>
+          <li key={i} className="commitment-wrap" style={{ '--tilt': `${TILTS[i]}deg` }}>
             <article className="commitment" onPointerMove={onMove} onPointerLeave={onLeave}>
-              <p className="commitment__n">Commitment {c.n}</p>
-              <h3 className="commitment__title">{c.title}</h3>
-              <p className="commitment__lead">{c.lead}</p>
-              <p>{c.body}</p>
-              {c.ask && (
-                <p className="commitment__ask">
-                  <span>We’re asking for</span>
-                  {c.ask}
-                </p>
-              )}
+              <h3 className="commitment__title">
+                <Lines lines={c.title} />
+              </h3>
+              <p className="commitment__body">
+                <Lines lines={c.body} />
+              </p>
             </article>
           </li>
         ))}

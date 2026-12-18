@@ -11,10 +11,13 @@ import './Loader.css'
 
 // Everything the first screens need, so the bus waits at the school until loaded.
 const CRITICAL = Object.values(
-  import.meta.glob('../assets/img/{logo,bg-paper-tile,bg-paper-tile-sm,girl1,girl2,books,book-pile,menu}.webp', {
-    eager: true,
-    import: 'default',
-  }),
+  import.meta.glob(
+    [
+      '../assets/img/{logo,bg-paper-tile,bg-paper-tile-sm,girl1,girl2,books,book-pile,menu}.webp',
+      '../assets/img/logo-badge.png',
+    ],
+    { eager: true, import: 'default' },
+  ),
 )
 
 function preload(srcs) {

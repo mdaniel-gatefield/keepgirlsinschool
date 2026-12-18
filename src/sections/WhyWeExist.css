@@ -88,12 +88,6 @@
   box-shadow: 0 2px 0 rgb(0 0 0 / 0.08);
 }
 
-/* The opening line reads as the lead */
-.why__body > .typewriter:first-child {
-  font-weight: 800;
-  color: var(--purple);
-}
-
 .typewriter {
   position: relative;
   margin: 0;

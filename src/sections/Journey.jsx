@@ -207,12 +207,9 @@ export default function Journey() {
         {JOURNEY.scenes.map((s, i) => (
           <div key={i} className="j-step">
             <article className="j-card">
-              <p className="j-card__kicker">{s.kicker}</p>
-              <h3 className="j-card__heading">{s.heading}</h3>
               {s.body.map((t, k) => (
                 <p key={k}>{t}</p>
               ))}
-              {s.question && <p className="j-card__q">{s.question}</p>}
             </article>
           </div>
         ))}
