@@ -308,8 +308,11 @@
 
 .cc__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* fields can't push the columns wider */
   gap: 12px;
+}
+.cc__row > * {
+  min-width: 0;
 }
 .cc__field {
   display: flex;
@@ -340,6 +343,22 @@
 .cc__input:focus-visible {
   outline: none;
   background-color: #fff;
+}
+/* iPhone Safari draws date fields its own way and ignores width: 100%,
+   so it spilled out of the panel. Reset that, keep the text on the left,
+   and match the height of the other fields. */
+input[type='date'].cc__input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  line-height: 40px;
+  text-align: left;
+}
+input[type='date'].cc__input::-webkit-date-and-time-value {
+  text-align: left;
 }
 /* Custom caret, inset to line up with the text padding */
 select.cc__input {

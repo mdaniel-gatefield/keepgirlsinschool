@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react'
 import { toPng } from 'html-to-image'
 import { gsap, scrollToId } from '../lib/motion'
 import { recordCard, recordPoster, shareUrl, track } from '../lib/analytics'
+import { recordMembershipCard, recordCampaignPoster } from '../lib/submissions'
 import { cutOut } from '../lib/cutout'
 import { CARD, STATES } from '../content/copy'
 import { CARD_THEMES, FORMATS } from '../content/cardThemes'
@@ -20,6 +21,10 @@ const isoToday = () => {
 }
 const formatDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '')
 const EXPORT_WIDTH = 1080 // px, the shared image's width
+const IS_WEBKIT =
+  typeof navigator !== 'undefined' &&
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent)))
 
 const readFile = (file) =>
   new Promise((resolve, reject) => {
@@ -32,16 +37,33 @@ const readFile = (file) =>
 /**
  * Save and share for a poster node. Every attempt is tracked (with how it
  * ended), and onFirst(action) runs the first time one succeeds, so each card
- * or poster is recorded once however many times it's shared.
+ * or poster is recorded once however many times it's shared. onDone(action)
+ * runs after every save or share that succeeds: never for one that failed,
+ * was cancelled, or only copied the link.
  */
-function usePosterExport(ref, { kind, fileName, onFirst }) {
+function usePosterExport(ref, { kind, fileName, onFirst, onDone }) {
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const recorded = useRef(false)
+  // If the phone refused to open the share sheet because making the image
+  // took too long after the tap, the finished image waits here briefly so the
+  // next tap can share it straight away.
+  const ready = useRef(null)
 
-  const render = () => {
+  const render = async () => {
     const node = ref.current
-    return toPng(node, { pixelRatio: EXPORT_WIDTH / node.offsetWidth, cacheBust: true })
+    // Every picture in the design (background artwork, ID card, photo) must
+    // be loaded first, or it's missing from the image.
+    await Promise.all([...node.querySelectorAll('img')].map((img) => img.decode().catch(() => {})))
+    const options = {
+      pixelRatio: EXPORT_WIDTH / node.offsetWidth,
+      cacheBust: true,
+      style: { borderRadius: '0' }, // square corners, like the artwork (the preview is rounded)
+    }
+    // Safari (and every browser on iPhone) can leave pictures out of the
+    // first render, so render once to warm up, then use the second.
+    if (IS_WEBKIT) await toPng(node, options)
+    return toPng(node, options)
   }
   const succeeded = (action) => {
     if (recorded.current) return
@@ -59,6 +81,7 @@ function usePosterExport(ref, { kind, fileName, onFirst }) {
       a.click()
       track(`${kind}_save`, { result: 'saved' })
       succeeded('save')
+      onDone('save')
     } catch {
       track(`${kind}_save`, { result: 'failed' })
       setNote('Sorry, we couldn’t make the image. Try again?')
@@ -71,14 +94,24 @@ function usePosterExport(ref, { kind, fileName, onFirst }) {
     setBusy(true)
     setNote('')
     let method = 'none'
+    const waiting = ready.current && Date.now() - ready.current.at < 30000 ? ready.current.file : null
     try {
-      const blob = await (await fetch(await render())).blob()
-      const file = new File([blob], fileName(), { type: 'image/png' })
+      let file = waiting
+      if (!file) {
+        const blob = await (await fetch(await render())).blob()
+        file = new File([blob], fileName(), { type: 'image/png' })
+      }
+      ready.current = null
       const payload = { title: 'Girls’ Education Party', text, url: shareUrl(kind) }
       let result = 'shared'
       if (navigator.canShare?.({ files: [file] })) {
         method = 'image'
-        await navigator.share({ ...payload, files: [file] })
+        // The image on its own: with text and a link alongside, apps like
+        // WhatsApp and Instagram keep the link and drop the picture.
+        await navigator.share({ files: [file] }).catch((e) => {
+          if (e?.name === 'NotAllowedError') e.file = file
+          throw e
+        })
       } else if (navigator.share) {
         method = 'link'
         await navigator.share(payload)
@@ -90,8 +123,15 @@ function usePosterExport(ref, { kind, fileName, onFirst }) {
       }
       track(`${kind}_share`, { method, result })
       succeeded('share')
+      if (result === 'shared') onDone('share')
     } catch (err) {
       const cancelled = err?.name === 'AbortError'
+      if (err?.name === 'NotAllowedError' && err.file) {
+        ready.current = { file: err.file, at: Date.now() }
+        track(`${kind}_share`, { method, result: 'retry' })
+        setNote('Your image is ready. Tap “Share my card” again.')
+        return
+      }
       track(`${kind}_share`, { method, result: cancelled ? 'cancelled' : 'failed' })
       if (!cancelled) setNote('Sharing isn’t available here. Save the image instead.')
     } finally {
@@ -205,6 +245,16 @@ function MemberBuilder({ onBack }) {
   const ex = usePosterExport(poster, {
     kind: 'card',
     fileName: () => `gep-membership-card-${gepId}-${format}.png`,
+    onDone: (action) =>
+      recordMembershipCard({
+        action,
+        format,
+        name: d.name.trim(),
+        place: d.state || 'Nigeria', // as shown on the card
+        date: d.date,
+        initials: d.initials.trim(),
+        colour: theme.label,
+      }),
     onFirst: (action) =>
       recordCard({
         firstAction: action,
@@ -334,6 +384,7 @@ function PosterBuilder({ onBack }) {
   const ex = usePosterExport(poster, {
     kind: 'poster',
     fileName: () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}-${format}.png`,
+    onDone: (action) => recordCampaignPoster({ action, format, name: name.trim(), position: position.trim() }),
     onFirst: (action) =>
       recordPoster({
         firstAction: action,
