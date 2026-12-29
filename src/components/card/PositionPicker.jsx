@@ -1,21 +1,31 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import './PositionPicker.css'
 
 /*
  * A text field with a styled suggestion list (an ARIA combobox). People can
  * pick a position or type their own; typing filters the list.
  * Keys: ↓/↑ move, Enter picks, Escape closes.
+ *
+ * On phones and tablets a tap opens the list without the keyboard, which would
+ * otherwise cover it. "Type my own" at the end of the list brings it up.
  */
+const isTouch = () => window.matchMedia('(pointer: coarse)').matches
+
 export default function PositionPicker({ id, value, onChange, options, placeholder, maxLength }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
+  const [touch] = useState(isTouch)
+  const [typing, setTyping] = useState(false) // touch only: the keyboard is wanted
+  const switching = useRef(false)
   const root = useRef(null)
   const listId = useId()
 
   const query = value.trim().toLowerCase()
   const exact = options.some((o) => o.toLowerCase() === query)
-  // Show everything when empty or when an option is already chosen
-  const shown = !query || exact ? options : options.filter((o) => o.toLowerCase().includes(query))
+  // Show everything when empty, when an option is already chosen, or when
+  // there's no keyboard to filter with
+  const shown = !query || exact || (touch && !typing) ? options : options.filter((o) => o.toLowerCase().includes(query))
 
   useEffect(() => {
     if (!open) return
@@ -34,6 +44,21 @@ export default function PositionPicker({ id, value, onChange, options, placehold
     onChange(option)
     setOpen(false)
     setActive(-1)
+    setTyping(false)
+  }
+
+  // Phones only bring up the keyboard when a field gains focus during a tap,
+  // so make the field editable first, then focus it again.
+  const typeOwn = () => {
+    const input = root.current.querySelector('input')
+    switching.current = true
+    flushSync(() => {
+      setTyping(true)
+      setOpen(false)
+    })
+    input.blur()
+    input.focus()
+    switching.current = false
   }
 
   const onKeyDown = (e) => {
@@ -53,6 +78,12 @@ export default function PositionPicker({ id, value, onChange, options, placehold
 
   const expanded = open && shown.length > 0
 
+  // On touch screens the list is shown in full, so bring all of it into view
+  useEffect(() => {
+    if (!expanded || !touch || typing) return
+    root.current.querySelector('.picker__list').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [expanded, touch, typing])
+
   return (
     <div className={`picker ${expanded ? 'is-open' : ''}`} ref={root}>
       <input
@@ -65,6 +96,7 @@ export default function PositionPicker({ id, value, onChange, options, placehold
         aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
         autoComplete="off"
         value={value}
+        readOnly={touch && !typing}
         maxLength={maxLength}
         placeholder={placeholder}
         onChange={(e) => {
@@ -74,7 +106,13 @@ export default function PositionPicker({ id, value, onChange, options, placehold
         }}
         onClick={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        onBlur={(e) => !root.current?.contains(e.relatedTarget) && setOpen(false)}
+        onBlur={(e) => {
+          if (switching.current || root.current?.contains(e.relatedTarget)) return
+          // On touch screens, blur also happens when the keyboard is put away or
+          // an option is tapped; there, a tap elsewhere closes the list instead.
+          if (touch) setTyping(false)
+          else setOpen(false)
+        }}
       />
       <button
         type="button"
@@ -105,7 +143,7 @@ export default function PositionPicker({ id, value, onChange, options, placehold
               // pointerdown keeps focus in the input, so blur doesn't close first
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => pick(o)}
-              onPointerEnter={() => setActive(i)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
             >
               {o}
               {selected && (
@@ -116,6 +154,11 @@ export default function PositionPicker({ id, value, onChange, options, placehold
             </li>
           )
         })}
+        {touch && !typing && (
+          <li role="option" aria-selected={false} className="picker__option picker__option--own" onClick={typeOwn}>
+            Type my own
+          </li>
+        )}
       </ul>
     </div>
   )
