@@ -92,3 +92,17 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.picker__option--own {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Touch screens: show every position at once, with no scrolling inside the list */
+@media (pointer: coarse) {
+  .picker__list {
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+    scroll-margin-bottom: 24px;
+  }
+}
