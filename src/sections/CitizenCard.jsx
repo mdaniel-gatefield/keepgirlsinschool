@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react'
 import { toPng } from 'html-to-image'
 import { gsap, scrollToId } from '../lib/motion'
 import { recordCard, recordPoster, shareUrl, track } from '../lib/analytics'
+import { gaEvent } from '../lib/googleAnalytics'
 import { recordMembershipCard, recordCampaignPoster } from '../lib/submissions'
 import { cutOut } from '../lib/cutout'
 import { CARD, STATES } from '../content/copy'
@@ -245,7 +246,8 @@ function MemberBuilder({ onBack }) {
   const ex = usePosterExport(poster, {
     kind: 'card',
     fileName: () => `gep-membership-card-${gepId}-${format}.png`,
-    onDone: (action) =>
+    onDone: (action) => {
+      gaEvent(`card_${action}`, { format })
       recordMembershipCard({
         action,
         format,
@@ -254,7 +256,8 @@ function MemberBuilder({ onBack }) {
         date: d.date,
         initials: d.initials.trim(),
         colour: theme.label,
-      }),
+      })
+    },
     onFirst: (action) =>
       recordCard({
         firstAction: action,
@@ -384,7 +387,10 @@ function PosterBuilder({ onBack }) {
   const ex = usePosterExport(poster, {
     kind: 'poster',
     fileName: () => `gep-campaign-poster-${(name.trim() || 'me').toLowerCase().replace(/\W+/g, '-')}-${format}.png`,
-    onDone: (action) => recordCampaignPoster({ action, format, name: name.trim(), position: position.trim() }),
+    onDone: (action) => {
+      gaEvent(`poster_${action}`, { format })
+      recordCampaignPoster({ action, format, name: name.trim(), position: position.trim() })
+    },
     onFirst: (action) =>
       recordPoster({
         firstAction: action,

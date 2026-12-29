@@ -1,4 +1,4 @@
-import { SOCIALS, DISCLAIMER } from '../content/copy'
+import { SOCIALS, DISCLAIMER, COOKIES } from '../content/copy'
 import { track } from '../lib/analytics'
 import title from '../assets/img/title-hero-curved.webp'
 import badgePink from '../assets/img/badge-pink.webp'
@@ -8,7 +8,7 @@ import './Footer.css'
 
 // Social hrefs come from content/copy.js; until the team supplies them the
 // pills show without linking anywhere.
-export default function Footer() {
+export default function Footer({ onCookieSettings }) {
   return (
     <footer className="footer">
       <div className="footer__stamps footer__stamps--l" aria-hidden="true">
@@ -48,6 +48,11 @@ export default function Footer() {
       </div>
 
       <p className="footer__disclaimer">{DISCLAIMER}</p>
+      {onCookieSettings && (
+        <button type="button" className="footer__cookies" onClick={onCookieSettings}>
+          {COOKIES.settings}
+        </button>
+      )}
     </footer>
   )
 }

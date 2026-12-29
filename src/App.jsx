@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { initSmoothScroll, resetToTop, lockScroll, unlockScroll, scrollToId, ScrollTrigger } from './lib/motion'
 import { startAnalytics, track } from './lib/analytics'
+import { gaAvailable, getCookieChoice, setCookieChoice, startGoogleAnalytics } from './lib/googleAnalytics'
 import Loader from './sections/Loader'
 import Menu from './components/Menu'
+import CookieNotice from './components/CookieNotice'
 import Hero from './sections/Hero'
 import TearOverlay from './components/TearOverlay'
 import WhyWeExist from './sections/WhyWeExist'
@@ -16,11 +18,13 @@ export default function App() {
   // loading → hero (scroll locked) → entered (free scroll)
   const [phase, setPhase] = useState('loading')
   const [loaderGone, setLoaderGone] = useState(false)
+  const [askCookies, setAskCookies] = useState(() => gaAvailable && !getCookieChoice())
   const tearRef = useRef(null)
   const entering = useRef(false)
 
   useEffect(() => {
     startAnalytics()
+    startGoogleAnalytics()
     initSmoothScroll()
     resetToTop()
     lockScroll()
@@ -71,7 +75,16 @@ export default function App() {
         <CitizenCard />
         <SpreadTheWord />
       </main>
-      <Footer />
+      <Footer onCookieSettings={gaAvailable ? () => setAskCookies(true) : null} />
+      {/* Shown once inside the party, so it never covers the Enter button */}
+      {askCookies && phase === 'entered' && (
+        <CookieNotice
+          onChoose={(choice) => {
+            setCookieChoice(choice)
+            setAskCookies(false)
+          }}
+        />
+      )}
       <TearOverlay ref={tearRef} />
     </>
   )
