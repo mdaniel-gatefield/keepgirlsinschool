@@ -119,9 +119,10 @@ export const CARD = {
   positions: ['President', 'Vice President', 'Senate', 'Governor', 'Chairwoman', 'Class Captain', 'Head Girl'],
   license:
     'This is to certify that the holder of this card believes every girl deserves the opportunity to go to school, complete her education and choose her own future.',
-  privacy: 'We count the cards made and keep your name and state to measure reach. Your photo never leaves your device.',
+  privacy:
+    'When you save or share your card, we keep your name, initials, place and date of issue, and card choices to measure reach. Your photo never leaves your device.',
   posterPrivacy:
-    'Your photo stays on your device: the background is removed right here in your browser. We only count posters made and the positions people run for.',
+    'Your photo stays on your device: the background is removed right here in your browser. When you save or share your poster, we keep your name, position and format to measure reach.',
 }
 
 export const SPREAD = {
@@ -143,6 +144,15 @@ export const SOCIALS = [
 // Wording to be confirmed by the team.
 export const DISCLAIMER =
   'Disclaimer: The Girls’ Education Party (GEP) is a mock political party created solely for advocacy and awareness. It is non-partisan, is not a registered political party, and is not affiliated with or endorsed by any existing political party.'
+
+// Shown only on the live site, where Google Analytics runs.
+export const COOKIES = {
+  label: 'Cookie choice',
+  body: 'Can we use Google Analytics cookies to see how people find and use this site? We never send Google your name or photo.',
+  accept: 'Accept',
+  decline: 'Decline',
+  settings: 'Cookie settings',
+}
 
 export const STATES = [
   'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River',
